@@ -127,3 +127,44 @@ The seven lessons cover the planned fundamentals and a candidate inventory MDP. 
 - **Worked example** — Replayed orders 4 and 0 with seed 33. Demand was 7 then 3. The returned observations were [4, 1] and [1, 0], with daily rewards of −10 and −1.
 - **Checks and debugging** — All 13 tests passed with Gymnasium 1.4.0 and NumPy 2.5.5, including the Gymnasium API checker. The initial dependency install could not reach the package index from the sandbox. The approved retry installed the dependencies in the local virtual environment.
 - **Limits** — Demand is independent across days, supply takes exactly one day, shortages are lost sales, and the episode gives zero value to inventory after its last day.
+
+## 2026-12-08 — Phase 1 — Verifying a full warehouse run
+
+- **What we checked** — Added an automated check that runs the default 30-day simulator twice with seed 33 and the same repeating order sequence.
+- **Warehouse logic** — Opening stock is accounted for by sales and ending stock. At the next opening, accepted deliveries are added to ending stock. Ordered units are accounted for as received, discarded, or in transit. Daily reward equals the negative of the three cost components.
+- **Result** — Both runs returned identical daily observations, rewards, completion flags, and reported details. The test exercised both missed sales and capacity overflow, and verified that the final order remained in transit. All 14 tests passed. The simulator required no fixes.
+
+## 2026-12-08 — Phase 1 — Simulator demonstration and handoff
+
+- Re-ran the README example and documented the first five days of the default seeded run. The rewards were −6, −17, −13, −5, and −10. The replay caught an incorrect sum in the earlier explanation. The corrected total is −51, corresponding to cost 51.
+- The warehouse balances stock after sales, caps the next delivery by available space, and charges ordering, holding, and shortage costs. Fixed one-day delivery and independent daily demand simplify verification. Lost sales, discarded overflow, and zero final inventory value are modeling assumptions.
+- The 14-test suite passed. Phase 1 is complete. Phase 2 awaits explicit approval.
+
+## Phase 2 — Fixed-quantity reorder rule
+
+- **Rule** — The policy takes an observation and orders a fixed quantity if opening stock is strictly below the reorder point. At the threshold and above it, it orders zero. It validates the quantity against the warehouse's order limit.
+- **Example** — With a reorder point of 4 and a quantity of 5, opening stock of 3 triggers an order of 5. Opening stock of 4 triggers an order of 0.
+- **Simulator check** — With seed 33 over three days, demand was 7, 3, and 3. Orders were 0, 5, and 0, and daily rewards were −6, −14, and −2. The same seed replayed the full result. All 23 tests passed.
+- **Trade-off** — The fixed quantity makes decisions easy to explain. An order-up-to rule would vary the amount according to how much stock is missing. The fixed-quantity rule also treats the last day like other days. Its parameters are illustrative.
+
+## Phase 2 — Order-up-to rule
+
+- **Rule** — Subtract opening stock from the target. Use zero if stock is already at or above the target, and cap the order at the warehouse's daily limit.
+- **Inventory position** — This is on-hand stock plus outstanding orders minus backorders. For the current warehouse, next-morning deliveries are processed before the next decision and unmet demand becomes lost sales. Opening stock therefore represents the inventory position.
+- **Example** — With target 7 and an order limit of 5, opening stock of 3 calls for 4 units. Opening stock of 1 leaves a gap of 6, so the rule orders 5.
+- **Simulator check** — With seed 33, a target of 7, and a daily order limit of 5, the three-day walkthrough ordered 2, 5, and 2. The rewards were −8, −8, and −4. The final order remained in transit. All 34 tests passed.
+- **Trade-off** — The order amount responds to current stock. The target is fixed by hand, and the rule applies for the entire run, including the final day.
+
+## Phase 2 — Comparing baselines on matched demand
+
+- **What we built** — The shared evaluator accepts named stateless policies, one warehouse configuration, and demand seeds. It resets the warehouse to the same seed for each policy and returns the total cost, demand, and unmet demand per episode.
+- **Worked comparison** — The three-day scenarios use seed 33 and seed 11 with a daily order limit of 5. For seed 33, the fixed-quantity rule costs 22 and misses 5 units, while the order-up-to rule costs 20 and misses 3. For seed 11, those figures are 24 and 4 versus 16 and 1.
+- **Checks** — All 36 tests passed. Tests checked hand-calculated costs and shortages, seed reuse, and repeatability. The README example was run successfully.
+- **Limits** — Settings were chosen by hand and the scenarios were short. The comparison demonstrates the evaluator. Wider evaluation needs more scenarios and separate tuning and test seeds. The simulator's fixed one-day lead time leaves no outstanding orders at decision time.
+
+## 2026-12-08 — Phase 3 — Connecting DQN to the warehouse
+
+- **What we built** — `create_dqn` initializes a seeded Stable-Baselines3 network on the CPU. `greedy_order` takes one warehouse observation and returns the whole-unit order with the highest network score. The network uses both stock and days remaining and has one output score for each allowed quantity. Using the simulator's original observation and action spaces keeps its warehouse rules consistent across policies.
+- **Worked example** — With 3 units, 10 days remaining, and an order limit of 5, the network produced six finite scores, one for each order from 0 through 5. In the README run the initial network chose 5. The warehouse returned observation [5, 9], and the model reported zero training steps. The selected order reflects the network's initial scores.
+- **Verification and debugging** — All 37 tests passed with Stable-Baselines3 2.9.2 and PyTorch 2.15.0. The initial install could not reach the package index from the sandbox. The approved retry installed the optional DQN dependencies in the project virtual environment.
+- **Next milestone** — Run short seeded training and verify that a saved model can be loaded and used. That milestone awaits approval.

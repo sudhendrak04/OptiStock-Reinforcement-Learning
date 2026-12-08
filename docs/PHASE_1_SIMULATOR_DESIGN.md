@@ -37,3 +37,19 @@ Stock at the next opening equals ending stock plus accepted delivery. At the end
 The simple demand model and fixed lead time make the first environment easier to inspect. Flat demand omits weekday patterns, lost sales omit backorders, and zero value after the final day can make smaller orders sensible near the end. These are limits of the proposed model.
 
 The implementation includes tests for reproducible resets, delivery timing, inventory balances, capacity and order boundaries, cost arithmetic, episode completion, and visibility of information at decision time. The README contains a runnable two-day example.
+
+## Five-day walkthrough
+
+Start the default 30-day warehouse with `reset(seed=33)`. Call `step(order)` with orders 0, 8, 8, 0, and 4 in sequence. The table shows the first five days of that run.
+
+| Day | Opening stock | Order | Demand | Sold | Unmet | Stock left | Next opening | Cost | Reward |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | 5 | 0 | 7 | 5 | 2 | 0 | 0 | 6 | −6 |
+| 2 | 0 | 8 | 3 | 0 | 3 | 0 | 8 | 17 | −17 |
+| 3 | 8 | 8 | 3 | 3 | 0 | 5 | 10 | 13 | −13 |
+| 4 | 10 | 0 | 5 | 5 | 0 | 5 | 5 | 5 | −5 |
+| 5 | 5 | 4 | 7 | 5 | 2 | 0 | 4 | 10 | −10 |
+
+On day 3, ordering 8 units and holding 5 costs 13. The morning delivery fills the 5 available spaces and the other 3 units are discarded. The five days cost 51 in total, with an undiscounted reward of −51.
+
+`reset` returns the opening observation and an information dictionary. `step` returns the next observation, daily reward, termination flag, truncation flag, and details about the completed day. The observation contains stock and days remaining. Fields such as `demand`, `unmet_demand`, and `discarded` explain what happened after the order was chosen.

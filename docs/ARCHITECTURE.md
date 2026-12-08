@@ -2,7 +2,7 @@
 
 **Inventory Simulator → Traditional Baselines / RL Agents → Evaluation System → Visualization Dashboard**
 
-The single-product simulator is implemented. The policy implementations, evaluation system, and dashboard are planned.
+The single-product simulator, two traditional policies, and a shared baseline evaluator are implemented. An untrained DQN now connects to the simulator. RL training, broader evaluation, and the dashboard are planned.
 
 | Component | Responsibility |
 | --- | --- |

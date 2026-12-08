@@ -2,14 +2,14 @@
 
 | Field | Current value |
 | --- | --- |
-| Current Phase | Phase 1 — Gymnasium Inventory Environment |
+| Current Phase | Phase 3 — DQN |
 | Status | In Progress |
-| Implementation | Daily simulator cycle implemented |
-| Current Sub-step | Daily cycle implemented and checked |
-| Phase Approval Status | Simulator implementation approved and completed. The next verification milestone awaits approval. |
+| Implementation | DQN connected to the inventory simulator |
+| Current Sub-step | DQN observation and order interface verified |
+| Phase Approval Status | DQN connection approved and complete. Training awaits explicit approval. |
 | Approval Required | Yes, before the next sub-step |
-| Next Action | Review the simulator walkthrough and await approval for the focused verification milestone. |
-| Last Completed Milestone | Gymnasium daily cycle implemented |
+| Next Action | Await explicit approval for short seeded DQN training and a model save/load check. |
+| Last Completed Milestone | DQN simulator connection |
 
 ## Completed tasks
 
@@ -29,12 +29,36 @@
 
 - Implemented the single-product Gymnasium simulator, configurable warehouse settings, and a runnable README example.
 
+- Verified the complete 30-day simulator run with fixed orders and replayed it using the same seed.
+
+- Completed the simulator demonstration and documented the five-day walkthrough.
+
+- Implemented and verified the fixed-quantity reorder policy.
+
+- Implemented the order-up-to policy and documented a seeded walkthrough.
+
+- Compared both baselines on two matched demand scenarios and recorded the results.
+
+- Initialized a DQN model and verified that a greedy order can step the simulator.
+
 ## Pending tasks
 
 - Phase 0 teaching is complete. The independent learner check remains unverified. The learner approved starting Phase 1 design.
-- Await explicit approval for focused simulator verification before the Phase 1 handoff.
+- Await explicit approval for short seeded DQN training and a model save/load check.
 
 ## Tests executed and results
+
+- Passed all 37 tests with the optional DQN dependencies installed. The DQN example returned a valid order with zero training steps.
+
+- Passed all 36 tests and executed the shared evaluation example for seeds 33 and 11.
+
+- Passed all 34 tests, including order-up-to target boundaries, order limits, and the three-day simulator trace.
+
+- Passed all 23 tests, including threshold boundaries, rejected configurations, and an exact seeded replay of the first baseline.
+
+- Re-ran the README example, verified the five-day cost of 51, and passed all 14 tests during handoff.
+
+- Passed all 14 pytest cases. The new test checks stock, order accounting, costs, capacity, and final-day handling over two identical 30-day runs.
 
 - Passed all 13 pytest cases, including Gymnasium API checks, seeded replay, inventory and cost arithmetic, capacity, invalid orders, and the final day.
 - Ran the README walkthrough and observed demands of 7 and 3 and rewards of −10 and −1.
@@ -58,4 +82,4 @@
 
 ## Known bugs and blockers
 
-The initial dependency download was blocked by sandbox networking. The approved retry installed the dependencies in the local virtual environment.
+The initial DQN dependency download was blocked by sandbox networking. The approved retry installed Stable-Baselines3 and PyTorch in the local virtual environment.
