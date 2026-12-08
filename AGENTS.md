@@ -16,9 +16,8 @@ Before advancing, in order:
 4. Run relevant tests or checks.
 5. Record actual results and problems encountered.
 6. Update the relevant project documentation.
-7. Ask conceptual questions.
-8. Wait for the learner’s answers and discuss any gaps.
-9. Ask whether to proceed, then wait for explicit approval.
+7. Provide self-contained lesson notes and worked examples. Ask conceptual questions only when the learner requests practice.
+8. Wait for the learner to request the next lesson or explicitly approve the next implementation milestone.
 
 The initialization handoff is defined in [PROGRESS.md](docs/PROGRESS.md). The first lesson requires approval.
 
@@ -54,7 +53,7 @@ After each completed step, update the relevant files in [docs/](docs/). Keep ent
 
 ## I. Interview Preparation
 
-At the end of each phase, summarize the technical concepts and equations worth remembering. Provide likely entry-level ML interview questions, discuss engineering trade-offs and implementation limitations, and help the learner practice explaining the work independently.
+At the end of each phase, summarize the technical concepts and equations worth remembering. Discuss engineering trade-offs and implementation limitations. Offer interview questions and practice when the learner requests them.
 
 ## J. Scope Control
 

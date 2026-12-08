@@ -2,11 +2,11 @@
 
 **Inventory Simulator → Traditional Baselines / RL Agents → Evaluation System → Visualization Dashboard**
 
-The simulator, policy implementations, evaluation system, and dashboard are all planned. Initialization has created the documentation and package structure.
+The single-product simulator is implemented. The policy implementations, evaluation system, and dashboard are planned.
 
-| Planned component | Responsibility |
+| Component | Responsibility |
 | --- | --- |
-| Inventory simulator | Maintain on-hand stock and outstanding orders, process deliveries and demand in documented order, enforce constraints, and expose Gymnasium observations, rewards, and episode boundaries. |
+| Inventory simulator | Track on-hand stock, process next-day deliveries and demand, enforce capacity, and expose Gymnasium observations and rewards. See the [simulator design](PHASE_1_SIMULATOR_DESIGN.md). |
 | Traditional baselines | Map current inventory and incoming orders to replenishment decisions using interpretable rules such as reorder points. |
 | RL agents | Learn replenishment policies through simulator interaction. Expose a policy interface for evaluation and save trained checkpoints with their configuration. |
 | Evaluation system | Replay matched scenarios for frozen policies, compute cost and service metrics, aggregate across seeds, and store results with their conditions. |
