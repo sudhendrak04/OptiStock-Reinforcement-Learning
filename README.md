@@ -10,6 +10,22 @@ OptiStock explores how a warehouse can decide how much to reorder under uncertai
 
 The simulator uses Python, NumPy, and Gymnasium. DQN and PPO use Stable-Baselines3 and PyTorch. The dashboard uses Streamlit.
 
+
+## Try the agent replay
+
+From the repository root, install the dashboard dependencies and open Streamlit:
+
+```powershell
+python -m venv .venv
+$projectPython = '.\.venv\Scripts\python.exe'
+& $projectPython -m pip install -e ".[dashboard]"
+& $projectPython -m streamlit run dashboard/app.py
+```
+
+Open **Agent replay**, pick the delivery conditions, and press **Start**. The replay advances one day every 1.5 seconds and loops after Day 30. **Stop** pauses on the current day. You can also use the slider to inspect a particular day.
+
+The repository includes a recorded comparison of DQN, PPO, and order up to. The bundled example runs from a fresh checkout without training or model files.
+
 ## Roadmap and status
 
 **Phase 7 — Dashboard and Final Documentation.** The original roadmap is complete. The dashboard and reproduction steps were verified against rebuilt evaluation results.
@@ -43,6 +59,7 @@ $projectPython = '.\.venv\Scripts\python.exe'
 
 & $projectPython scripts/train_delayed_agents.py
 & $projectPython scripts/evaluate_delayed_agents.py
+& $projectPython scripts/generate_agent_replay.py
 
 & $projectPython -m streamlit run dashboard/app.py
 ```
@@ -268,6 +285,19 @@ python -m streamlit run dashboard/app.py
 ```
 
 Choose an experiment and warehouse condition to compare average cost and missed units. For the longer-delivery experiment, expand **See individual training runs** to see how results varied across the three training seeds. If the evaluation files are missing, generate them with the evaluation commands above after training the needed models.
+
+
+### Rebuild the agent replay
+
+From the repository root, generate the replay after training the longer-delivery models:
+
+```powershell
+python scripts/generate_agent_replay.py
+```
+
+Open **Agent replay** in the dashboard. Choose variable or fixed two-day delivery, then move the **Day** slider. DQN and PPO trained with seed 5002 face the same 30-day demand sequence as the order-up-to rule. Each panel shows opening stock, already scheduled deliveries, the new order, sales, and next morning's stock.
+
+The dashboard uses `results/agent_replay.json` when available and otherwise opens the bundled replay. To regenerate the public example after retraining, run `python scripts/generate_agent_replay.py --output dashboard/data/agent_replay.json`. Use **Policy comparison** for averages across many scenarios.
 
 ## Evaluation protocol
 

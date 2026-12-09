@@ -1,0 +1,2998 @@
+{
+  "training_seed": 5002,
+  "demand_seed": 6001,
+  "scenarios": {
+    "Variable 1\u20133 day delivery": {
+      "capacity": 10,
+      "policies": {
+        "DQN": [
+          {
+            "opening_stock": 5,
+            "pending": [
+              0,
+              0
+            ],
+            "order": 0,
+            "delay": 2,
+            "demand": 8,
+            "sales": 5,
+            "unmet_demand": 3,
+            "ending_stock": 0,
+            "received": 0,
+            "discarded": 0,
+            "next_stock": 0,
+            "cost": 9.0
+          },
+          {
+            "opening_stock": 0,
+            "pending": [
+              0,
+              0
+            ],
+            "order": 0,
+            "delay": 1,
+            "demand": 7,
+            "sales": 0,
+            "unmet_demand": 7,
+            "ending_stock": 0,
+            "received": 0,
+            "discarded": 0,
+            "next_stock": 0,
+            "cost": 21.0
+          },
+          {
+            "opening_stock": 0,
+            "pending": [
+              0,
+              0
+            ],
+            "order": 0,
+            "delay": 2,
+            "demand": 3,
+            "sales": 0,
+            "unmet_demand": 3,
+            "ending_stock": 0,
+            "received": 0,
+            "discarded": 0,
+            "next_stock": 0,
+            "cost": 9.0
+          },
+          {
+            "opening_stock": 0,
+            "pending": [
+              0,
+              0
+            ],
+            "order": 0,
+            "delay": 1,
+            "demand": 6,
+            "sales": 0,
+            "unmet_demand": 6,
+            "ending_stock": 0,
+            "received": 0,
+            "discarded": 0,
+            "next_stock": 0,
+            "cost": 18.0
+          },
+          {
+            "opening_stock": 0,
+            "pending": [
+              0,
+              0
+            ],
+            "order": 0,
+            "delay": 2,
+            "demand": 2,
+            "sales": 0,
+            "unmet_demand": 2,
+            "ending_stock": 0,
+            "received": 0,
+            "discarded": 0,
+            "next_stock": 0,
+            "cost": 6.0
+          },
+          {
+            "opening_stock": 0,
+            "pending": [
+              0,
+              0
+            ],
+            "order": 2,
+            "delay": 1,
+            "demand": 4,
+            "sales": 0,
+            "unmet_demand": 4,
+            "ending_stock": 0,
+            "received": 2,
+            "discarded": 0,
+            "next_stock": 2,
+            "cost": 14.0
+          },
+          {
+            "opening_stock": 2,
+            "pending": [
+              0,
+              0
+            ],
+            "order": 0,
+            "delay": 3,
+            "demand": 8,
+            "sales": 2,
+            "unmet_demand": 6,
+            "ending_stock": 0,
+            "received": 0,
+            "discarded": 0,
+            "next_stock": 0,
+            "cost": 18.0
+          },
+          {
+            "opening_stock": 0,
+            "pending": [
+              0,
+              0
+            ],
+            "order": 0,
+            "delay": 3,
+            "demand": 3,
+            "sales": 0,
+            "unmet_demand": 3,
+            "ending_stock": 0,
+            "received": 0,
+            "discarded": 0,
+            "next_stock": 0,
+            "cost": 9.0
+          },
+          {
+            "opening_stock": 0,
+            "pending": [
+              0,
+              0
+            ],
+            "order": 0,
+            "delay": 2,
+            "demand": 5,
+            "sales": 0,
+            "unmet_demand": 5,
+            "ending_stock": 0,
+            "received": 0,
+            "discarded": 0,
+            "next_stock": 0,
+            "cost": 15.0
+          },
+          {
+            "opening_stock": 0,
+            "pending": [
+              0,
+              0
+            ],
+            "order": 0,
+            "delay": 3,
+            "demand": 5,
+            "sales": 0,
+            "unmet_demand": 5,
+            "ending_stock": 0,
+            "received": 0,
+            "discarded": 0,
+            "next_stock": 0,
+            "cost": 15.0
+          },
+          {
+            "opening_stock": 0,
+            "pending": [
+              0,
+              0
+            ],
+            "order": 0,
+            "delay": 3,
+            "demand": 1,
+            "sales": 0,
+            "unmet_demand": 1,
+            "ending_stock": 0,
+            "received": 0,
+            "discarded": 0,
+            "next_stock": 0,
+            "cost": 3.0
+          },
+          {
+            "opening_stock": 0,
+            "pending": [
+              0,
+              0
+            ],
+            "order": 0,
+            "delay": 1,
+            "demand": 1,
+            "sales": 0,
+            "unmet_demand": 1,
+            "ending_stock": 0,
+            "received": 0,
+            "discarded": 0,
+            "next_stock": 0,
+            "cost": 3.0
+          },
+          {
+            "opening_stock": 0,
+            "pending": [
+              0,
+              0
+            ],
+            "order": 0,
+            "delay": 2,
+            "demand": 6,
+            "sales": 0,
+            "unmet_demand": 6,
+            "ending_stock": 0,
+            "received": 0,
+            "discarded": 0,
+            "next_stock": 0,
+            "cost": 18.0
+          },
+          {
+            "opening_stock": 0,
+            "pending": [
+              0,
+              0
+            ],
+            "order": 0,
+            "delay": 1,
+            "demand": 0,
+            "sales": 0,
+            "unmet_demand": 0,
+            "ending_stock": 0,
+            "received": 0,
+            "discarded": 0,
+            "next_stock": 0,
+            "cost": 0.0
+          },
+          {
+            "opening_stock": 0,
+            "pending": [
+              0,
+              0
+            ],
+            "order": 2,
+            "delay": 2,
+            "demand": 1,
+            "sales": 0,
+            "unmet_demand": 1,
+            "ending_stock": 0,
+            "received": 0,
+            "discarded": 0,
+            "next_stock": 0,
+            "cost": 5.0
+          },
+          {
+            "opening_stock": 0,
+            "pending": [
+              2,
+              0
+            ],
+            "order": 2,
+            "delay": 3,
+            "demand": 7,
+            "sales": 0,
+            "unmet_demand": 7,
+            "ending_stock": 0,
+            "received": 2,
+            "discarded": 0,
+            "next_stock": 2,
+            "cost": 23.0
+          },
+          {
+            "opening_stock": 2,
+            "pending": [
+              0,
+              2
+            ],
+            "order": 0,
+            "delay": 2,
+            "demand": 3,
+            "sales": 2,
+            "unmet_demand": 1,
+            "ending_stock": 0,
+            "received": 0,
+            "discarded": 0,
+            "next_stock": 0,
+            "cost": 3.0
+          },
+          {
+            "opening_stock": 0,
+            "pending": [
+              2,
+              0
+            ],
+            "order": 2,
+            "delay": 2,
+            "demand": 7,
+            "sales": 0,
+            "unmet_demand": 7,
+            "ending_stock": 0,
+            "received": 2,
+            "discarded": 0,
+            "next_stock": 2,
+            "cost": 23.0
+          },
+          {
+            "opening_stock": 2,
+            "pending": [
+              2,
+              0
+            ],
+            "order": 0,
+            "delay": 1,
+            "demand": 7,
+            "sales": 2,
+            "unmet_demand": 5,
+            "ending_stock": 0,
+            "received": 2,
+            "discarded": 0,
+            "next_stock": 2,
+            "cost": 15.0
+          },
+          {
+            "opening_stock": 2,
+            "pending": [
+              0,
+              0
+            ],
+            "order": 0,
+            "delay": 2,
+            "demand": 5,
+            "sales": 2,
+            "unmet_demand": 3,
+            "ending_stock": 0,
+            "received": 0,
+            "discarded": 0,
+            "next_stock": 0,
+            "cost": 9.0
+          },
+          {
+            "opening_stock": 0,
+            "pending": [
+              0,
+              0
+            ],
+            "order": 0,
+            "delay": 1,
+            "demand": 3,
+            "sales": 0,
+            "unmet_demand": 3,
+            "ending_stock": 0,
+            "received": 0,
+            "discarded": 0,
+            "next_stock": 0,
+            "cost": 9.0
+          },
+          {
+            "opening_stock": 0,
+            "pending": [
+              0,
+              0
+            ],
+            "order": 2,
+            "delay": 1,
+            "demand": 7,
+            "sales": 0,
+            "unmet_demand": 7,
+            "ending_stock": 0,
+            "received": 2,
+            "discarded": 0,
+            "next_stock": 2,
+            "cost": 23.0
+          },
+          {
+            "opening_stock": 2,
+            "pending": [
+              0,
+              0
+            ],
+            "order": 0,
+            "delay": 1,
+            "demand": 4,
+            "sales": 2,
+            "unmet_demand": 2,
+            "ending_stock": 0,
+            "received": 0,
+            "discarded": 0,
+            "next_stock": 0,
+            "cost": 6.0
+          },
+          {
+            "opening_stock": 0,
+            "pending": [
+              0,
+              0
+            ],
+            "order": 2,
+            "delay": 3,
+            "demand": 1,
+            "sales": 0,
+            "unmet_demand": 1,
+            "ending_stock": 0,
+            "received": 0,
+            "discarded": 0,
+            "next_stock": 0,
+            "cost": 5.0
+          },
+          {
+            "opening_stock": 0,
+            "pending": [
+              0,
+              2
+            ],
+            "order": 0,
+            "delay": 3,
+            "demand": 5,
+            "sales": 0,
+            "unmet_demand": 5,
+            "ending_stock": 0,
+            "received": 0,
+            "discarded": 0,
+            "next_stock": 0,
+            "cost": 15.0
+          },
+          {
+            "opening_stock": 0,
+            "pending": [
+              2,
+              0
+            ],
+            "order": 0,
+            "delay": 2,
+            "demand": 0,
+            "sales": 0,
+            "unmet_demand": 0,
+            "ending_stock": 0,
+            "received": 2,
+            "discarded": 0,
+            "next_stock": 2,
+            "cost": 0.0
+          },
+          {
+            "opening_stock": 2,
+            "pending": [
+              0,
+              0
+            ],
+            "order": 0,
+            "delay": 3,
+            "demand": 0,
+            "sales": 0,
+            "unmet_demand": 0,
+            "ending_stock": 2,
+            "received": 0,
+            "discarded": 0,
+            "next_stock": 2,
+            "cost": 2.0
+          },
+          {
+            "opening_stock": 2,
+            "pending": [
+              0,
+              0
+            ],
+            "order": 0,
+            "delay": 3,
+            "demand": 7,
+            "sales": 2,
+            "unmet_demand": 5,
+            "ending_stock": 0,
+            "received": 0,
+            "discarded": 0,
+            "next_stock": 0,
+            "cost": 15.0
+          },
+          {
+            "opening_stock": 0,
+            "pending": [
+              0,
+              0
+            ],
+            "order": 0,
+            "delay": 1,
+            "demand": 8,
+            "sales": 0,
+            "unmet_demand": 8,
+            "ending_stock": 0,
+            "received": 0,
+            "discarded": 0,
+            "next_stock": 0,
+            "cost": 24.0
+          },
+          {
+            "opening_stock": 0,
+            "pending": [
+              0,
+              0
+            ],
+            "order": 2,
+            "delay": 1,
+            "demand": 8,
+            "sales": 0,
+            "unmet_demand": 8,
+            "ending_stock": 0,
+            "received": 0,
+            "discarded": 0,
+            "next_stock": 0,
+            "cost": 26.0
+          }
+        ],
+        "PPO": [
+          {
+            "opening_stock": 5,
+            "pending": [
+              0,
+              0
+            ],
+            "order": 2,
+            "delay": 2,
+            "demand": 8,
+            "sales": 5,
+            "unmet_demand": 3,
+            "ending_stock": 0,
+            "received": 0,
+            "discarded": 0,
+            "next_stock": 0,
+            "cost": 11.0
+          },
+          {
+            "opening_stock": 0,
+            "pending": [
+              2,
+              0
+            ],
+            "order": 5,
+            "delay": 1,
+            "demand": 7,
+            "sales": 0,
+            "unmet_demand": 7,
+            "ending_stock": 0,
+            "received": 7,
+            "discarded": 0,
+            "next_stock": 7,
+            "cost": 26.0
+          },
+          {
+            "opening_stock": 7,
+            "pending": [
+              0,
+              0
+            ],
+            "order": 2,
+            "delay": 2,
+            "demand": 3,
+            "sales": 3,
+            "unmet_demand": 0,
+            "ending_stock": 4,
+            "received": 0,
+            "discarded": 0,
+            "next_stock": 4,
+            "cost": 6.0
+          },
+          {
+            "opening_stock": 4,
+            "pending": [
+              2,
+              0
+            ],
+            "order": 5,
+            "delay": 1,
+            "demand": 6,
+            "sales": 4,
+            "unmet_demand": 2,
+            "ending_stock": 0,
+            "received": 7,
+            "discarded": 0,
+            "next_stock": 7,
+            "cost": 11.0
+          },
+          {
+            "opening_stock": 7,
+            "pending": [
+              0,
+              0
+            ],
+            "order": 2,
+            "delay": 2,
+            "demand": 2,
+            "sales": 2,
+            "unmet_demand": 0,
+            "ending_stock": 5,
+            "received": 0,
+            "discarded": 0,
+            "next_stock": 5,
+            "cost": 7.0
+          },
+          {
+            "opening_stock": 5,
+            "pending": [
+              2,
+              0
+            ],
+            "order": 5,
+            "delay": 1,
+            "demand": 4,
+            "sales": 4,
+            "unmet_demand": 0,
+            "ending_stock": 1,
+            "received": 7,
+            "discarded": 0,
+            "next_stock": 8,
+            "cost": 6.0
+          },
+          {
+            "opening_stock": 8,
+            "pending": [
+              0,
+              0
+            ],
+            "order": 2,
+            "delay": 3,
+            "demand": 8,
+            "sales": 8,
+            "unmet_demand": 0,
+            "ending_stock": 0,
+            "received": 0,
+            "discarded": 0,
+            "next_stock": 0,
+            "cost": 2.0
+          },
+          {
+            "opening_stock": 0,
+            "pending": [
+              0,
+              2
+            ],
+            "order": 0,
+            "delay": 3,
+            "demand": 3,
+            "sales": 0,
+            "unmet_demand": 3,
+            "ending_stock": 0,
+            "received": 0,
+            "discarded": 0,
+            "next_stock": 0,
+            "cost": 9.0
+          },
+          {
+            "opening_stock": 0,
+            "pending": [
+              2,
+              0
+            ],
+            "order": 5,
+            "delay": 2,
+            "demand": 5,
+            "sales": 0,
+            "unmet_demand": 5,
+            "ending_stock": 0,
+            "received": 2,
+            "discarded": 0,
+            "next_stock": 2,
+            "cost": 20.0
+          },
+          {
+            "opening_stock": 2,
+            "pending": [
+              5,
+              0
+            ],
+            "order": 2,
+            "delay": 3,
+            "demand": 5,
+            "sales": 2,
+            "unmet_demand": 3,
+            "ending_stock": 0,
+            "received": 5,
+            "discarded": 0,
+            "next_stock": 5,
+            "cost": 11.0
+          },
+          {
+            "opening_stock": 5,
+            "pending": [
+              0,
+              2
+            ],
+            "order": 2,
+            "delay": 3,
+            "demand": 1,
+            "sales": 1,
+            "unmet_demand": 0,
+            "ending_stock": 4,
+            "received": 0,
+            "discarded": 0,
+            "next_stock": 4,
+            "cost": 6.0
+          },
+          {
+            "opening_stock": 4,
+            "pending": [
+              2,
+              2
+            ],
+            "order": 2,
+            "delay": 1,
+            "demand": 1,
+            "sales": 1,
+            "unmet_demand": 0,
+            "ending_stock": 3,
+            "received": 4,
+            "discarded": 0,
+            "next_stock": 7,
+            "cost": 5.0
+          },
+          {
+            "opening_stock": 7,
+            "pending": [
+              2,
+              0
+            ],
+            "order": 2,
+            "delay": 2,
+            "demand": 6,
+            "sales": 6,
+            "unmet_demand": 0,
+            "ending_stock": 1,
+            "received": 2,
+            "discarded": 0,
+            "next_stock": 3,
+            "cost": 3.0
+          },
+          {
+            "opening_stock": 3,
+            "pending": [
+              2,
+              0
+            ],
+            "order": 5,
+            "delay": 1,
+            "demand": 0,
+            "sales": 0,
+            "unmet_demand": 0,
+            "ending_stock": 3,
+            "received": 7,
+            "discarded": 0,
+            "next_stock": 10,
+            "cost": 8.0
+          },
+          {
+            "opening_stock": 10,
+            "pending": [
+              0,
+              0
+            ],
+            "order": 2,
+            "delay": 2,
+            "demand": 1,
+            "sales": 1,
+            "unmet_demand": 0,
+            "ending_stock": 9,
+            "received": 0,
+            "discarded": 0,
+            "next_stock": 9,
+            "cost": 11.0
+          },
+          {
+            "opening_stock": 9,
+            "pending": [
+              2,
+              0
+            ],
+            "order": 5,
+            "delay": 3,
+            "demand": 7,
+            "sales": 7,
+            "unmet_demand": 0,
+            "ending_stock": 2,
+            "received": 2,
+            "discarded": 0,
+            "next_stock": 4,
+            "cost": 7.0
+          },
+          {
+            "opening_stock": 4,
+            "pending": [
+              0,
+              5
+            ],
+            "order": 2,
+            "delay": 2,
+            "demand": 3,
+            "sales": 3,
+            "unmet_demand": 0,
+            "ending_stock": 1,
+            "received": 0,
+            "discarded": 0,
+            "next_stock": 1,
+            "cost": 3.0
+          },
+          {
+            "opening_stock": 1,
+            "pending": [
+              7,
+              0
+            ],
+            "order": 5,
+            "delay": 2,
+            "demand": 7,
+            "sales": 1,
+            "unmet_demand": 6,
+            "ending_stock": 0,
+            "received": 7,
+            "discarded": 0,
+            "next_stock": 7,
+            "cost": 23.0
+          },
+          {
+            "opening_stock": 7,
+            "pending": [
+              5,
+              0
+            ],
+            "order": 5,
+            "delay": 1,
+            "demand": 7,
+            "sales": 7,
+            "unmet_demand": 0,
+            "ending_stock": 0,
+            "received": 10,
+            "discarded": 0,
+            "next_stock": 10,
+            "cost": 5.0
+          },
+          {
+            "opening_stock": 10,
+            "pending": [
+              0,
+              0
+            ],
+            "order": 2,
+            "delay": 2,
+            "demand": 5,
+            "sales": 5,
+            "unmet_demand": 0,
+            "ending_stock": 5,
+            "received": 0,
+            "discarded": 0,
+            "next_stock": 5,
+            "cost": 7.0
+          },
+          {
+            "opening_stock": 5,
+            "pending": [
+              2,
+              0
+            ],
+            "order": 5,
+            "delay": 1,
+            "demand": 3,
+            "sales": 3,
+            "unmet_demand": 0,
+            "ending_stock": 2,
+            "received": 7,
+            "discarded": 0,
+            "next_stock": 9,
+            "cost": 7.0
+          },
+          {
+            "opening_stock": 9,
+            "pending": [
+              0,
+              0
+            ],
+            "order": 2,
+            "delay": 1,
+            "demand": 7,
+            "sales": 7,
+            "unmet_demand": 0,
+            "ending_stock": 2,
+            "received": 2,
+            "discarded": 0,
+            "next_stock": 4,
+            "cost": 4.0
+          },
+          {
+            "opening_stock": 4,
+            "pending": [
+              0,
+              0
+            ],
+            "order": 2,
+            "delay": 1,
+            "demand": 4,
+            "sales": 4,
+            "unmet_demand": 0,
+            "ending_stock": 0,
+            "received": 2,
+            "discarded": 0,
+            "next_stock": 2,
+            "cost": 2.0
+          },
+          {
+            "opening_stock": 2,
+            "pending": [
+              0,
+              0
+            ],
+            "order": 2,
+            "delay": 3,
+            "demand": 1,
+            "sales": 1,
+            "unmet_demand": 0,
+            "ending_stock": 1,
+            "received": 0,
+            "discarded": 0,
+            "next_stock": 1,
+            "cost": 3.0
+          },
+          {
+            "opening_stock": 1,
+            "pending": [
+              0,
+              2
+            ],
+            "order": 2,
+            "delay": 3,
+            "demand": 5,
+            "sales": 1,
+            "unmet_demand": 4,
+            "ending_stock": 0,
+            "received": 0,
+            "discarded": 0,
+            "next_stock": 0,
+            "cost": 14.0
+          },
+          {
+            "opening_stock": 0,
+            "pending": [
+              2,
+              2
+            ],
+            "order": 0,
+            "delay": 2,
+            "demand": 0,
+            "sales": 0,
+            "unmet_demand": 0,
+            "ending_stock": 0,
+            "received": 2,
+            "discarded": 0,
+            "next_stock": 2,
+            "cost": 0.0
+          },
+          {
+            "opening_stock": 2,
+            "pending": [
+              2,
+              0
+            ],
+            "order": 2,
+            "delay": 3,
+            "demand": 0,
+            "sales": 0,
+            "unmet_demand": 0,
+            "ending_stock": 2,
+            "received": 2,
+            "discarded": 0,
+            "next_stock": 4,
+            "cost": 4.0
+          },
+          {
+            "opening_stock": 4,
+            "pending": [
+              0,
+              2
+            ],
+            "order": 2,
+            "delay": 3,
+            "demand": 7,
+            "sales": 4,
+            "unmet_demand": 3,
+            "ending_stock": 0,
+            "received": 0,
+            "discarded": 0,
+            "next_stock": 0,
+            "cost": 11.0
+          },
+          {
+            "opening_stock": 0,
+            "pending": [
+              2,
+              2
+            ],
+            "order": 2,
+            "delay": 1,
+            "demand": 8,
+            "sales": 0,
+            "unmet_demand": 8,
+            "ending_stock": 0,
+            "received": 4,
+            "discarded": 0,
+            "next_stock": 4,
+            "cost": 26.0
+          },
+          {
+            "opening_stock": 4,
+            "pending": [
+              2,
+              0
+            ],
+            "order": 5,
+            "delay": 1,
+            "demand": 8,
+            "sales": 4,
+            "unmet_demand": 4,
+            "ending_stock": 0,
+            "received": 0,
+            "discarded": 0,
+            "next_stock": 0,
+            "cost": 17.0
+          }
+        ],
+        "Order up to": [
+          {
+            "opening_stock": 5,
+            "pending": [
+              0,
+              0
+            ],
+            "order": 2,
+            "delay": 2,
+            "demand": 8,
+            "sales": 5,
+            "unmet_demand": 3,
+            "ending_stock": 0,
+            "received": 0,
+            "discarded": 0,
+            "next_stock": 0,
+            "cost": 11.0
+          },
+          {
+            "opening_stock": 0,
+            "pending": [
+              2,
+              0
+            ],
+            "order": 5,
+            "delay": 1,
+            "demand": 7,
+            "sales": 0,
+            "unmet_demand": 7,
+            "ending_stock": 0,
+            "received": 7,
+            "discarded": 0,
+            "next_stock": 7,
+            "cost": 26.0
+          },
+          {
+            "opening_stock": 7,
+            "pending": [
+              0,
+              0
+            ],
+            "order": 0,
+            "delay": 2,
+            "demand": 3,
+            "sales": 3,
+            "unmet_demand": 0,
+            "ending_stock": 4,
+            "received": 0,
+            "discarded": 0,
+            "next_stock": 4,
+            "cost": 4.0
+          },
+          {
+            "opening_stock": 4,
+            "pending": [
+              0,
+              0
+            ],
+            "order": 3,
+            "delay": 1,
+            "demand": 6,
+            "sales": 4,
+            "unmet_demand": 2,
+            "ending_stock": 0,
+            "received": 3,
+            "discarded": 0,
+            "next_stock": 3,
+            "cost": 9.0
+          },
+          {
+            "opening_stock": 3,
+            "pending": [
+              0,
+              0
+            ],
+            "order": 4,
+            "delay": 2,
+            "demand": 2,
+            "sales": 2,
+            "unmet_demand": 0,
+            "ending_stock": 1,
+            "received": 0,
+            "discarded": 0,
+            "next_stock": 1,
+            "cost": 5.0
+          },
+          {
+            "opening_stock": 1,
+            "pending": [
+              4,
+              0
+            ],
+            "order": 2,
+            "delay": 1,
+            "demand": 4,
+            "sales": 1,
+            "unmet_demand": 3,
+            "ending_stock": 0,
+            "received": 6,
+            "discarded": 0,
+            "next_stock": 6,
+            "cost": 11.0
+          },
+          {
+            "opening_stock": 6,
+            "pending": [
+              0,
+              0
+            ],
+            "order": 1,
+            "delay": 3,
+            "demand": 8,
+            "sales": 6,
+            "unmet_demand": 2,
+            "ending_stock": 0,
+            "received": 0,
+            "discarded": 0,
+            "next_stock": 0,
+            "cost": 7.0
+          },
+          {
+            "opening_stock": 0,
+            "pending": [
+              0,
+              1
+            ],
+            "order": 6,
+            "delay": 3,
+            "demand": 3,
+            "sales": 0,
+            "unmet_demand": 3,
+            "ending_stock": 0,
+            "received": 0,
+            "discarded": 0,
+            "next_stock": 0,
+            "cost": 15.0
+          },
+          {
+            "opening_stock": 0,
+            "pending": [
+              1,
+              6
+            ],
+            "order": 0,
+            "delay": 2,
+            "demand": 5,
+            "sales": 0,
+            "unmet_demand": 5,
+            "ending_stock": 0,
+            "received": 1,
+            "discarded": 0,
+            "next_stock": 1,
+            "cost": 15.0
+          },
+          {
+            "opening_stock": 1,
+            "pending": [
+              6,
+              0
+            ],
+            "order": 0,
+            "delay": 3,
+            "demand": 5,
+            "sales": 1,
+            "unmet_demand": 4,
+            "ending_stock": 0,
+            "received": 6,
+            "discarded": 0,
+            "next_stock": 6,
+            "cost": 12.0
+          },
+          {
+            "opening_stock": 6,
+            "pending": [
+              0,
+              0
+            ],
+            "order": 1,
+            "delay": 3,
+            "demand": 1,
+            "sales": 1,
+            "unmet_demand": 0,
+            "ending_stock": 5,
+            "received": 0,
+            "discarded": 0,
+            "next_stock": 5,
+            "cost": 6.0
+          },
+          {
+            "opening_stock": 5,
+            "pending": [
+              0,
+              1
+            ],
+            "order": 1,
+            "delay": 1,
+            "demand": 1,
+            "sales": 1,
+            "unmet_demand": 0,
+            "ending_stock": 4,
+            "received": 1,
+            "discarded": 0,
+            "next_stock": 5,
+            "cost": 5.0
+          },
+          {
+            "opening_stock": 5,
+            "pending": [
+              1,
+              0
+            ],
+            "order": 1,
+            "delay": 2,
+            "demand": 6,
+            "sales": 5,
+            "unmet_demand": 1,
+            "ending_stock": 0,
+            "received": 1,
+            "discarded": 0,
+            "next_stock": 1,
+            "cost": 4.0
+          },
+          {
+            "opening_stock": 1,
+            "pending": [
+              1,
+              0
+            ],
+            "order": 5,
+            "delay": 1,
+            "demand": 0,
+            "sales": 0,
+            "unmet_demand": 0,
+            "ending_stock": 1,
+            "received": 6,
+            "discarded": 0,
+            "next_stock": 7,
+            "cost": 6.0
+          },
+          {
+            "opening_stock": 7,
+            "pending": [
+              0,
+              0
+            ],
+            "order": 0,
+            "delay": 2,
+            "demand": 1,
+            "sales": 1,
+            "unmet_demand": 0,
+            "ending_stock": 6,
+            "received": 0,
+            "discarded": 0,
+            "next_stock": 6,
+            "cost": 6.0
+          },
+          {
+            "opening_stock": 6,
+            "pending": [
+              0,
+              0
+            ],
+            "order": 1,
+            "delay": 3,
+            "demand": 7,
+            "sales": 6,
+            "unmet_demand": 1,
+            "ending_stock": 0,
+            "received": 0,
+            "discarded": 0,
+            "next_stock": 0,
+            "cost": 4.0
+          },
+          {
+            "opening_stock": 0,
+            "pending": [
+              0,
+              1
+            ],
+            "order": 6,
+            "delay": 2,
+            "demand": 3,
+            "sales": 0,
+            "unmet_demand": 3,
+            "ending_stock": 0,
+            "received": 0,
+            "discarded": 0,
+            "next_stock": 0,
+            "cost": 15.0
+          },
+          {
+            "opening_stock": 0,
+            "pending": [
+              7,
+              0
+            ],
+            "order": 0,
+            "delay": 2,
+            "demand": 7,
+            "sales": 0,
+            "unmet_demand": 7,
+            "ending_stock": 0,
+            "received": 7,
+            "discarded": 0,
+            "next_stock": 7,
+            "cost": 21.0
+          },
+          {
+            "opening_stock": 7,
+            "pending": [
+              0,
+              0
+            ],
+            "order": 0,
+            "delay": 1,
+            "demand": 7,
+            "sales": 7,
+            "unmet_demand": 0,
+            "ending_stock": 0,
+            "received": 0,
+            "discarded": 0,
+            "next_stock": 0,
+            "cost": 0.0
+          },
+          {
+            "opening_stock": 0,
+            "pending": [
+              0,
+              0
+            ],
+            "order": 7,
+            "delay": 2,
+            "demand": 5,
+            "sales": 0,
+            "unmet_demand": 5,
+            "ending_stock": 0,
+            "received": 0,
+            "discarded": 0,
+            "next_stock": 0,
+            "cost": 22.0
+          },
+          {
+            "opening_stock": 0,
+            "pending": [
+              7,
+              0
+            ],
+            "order": 0,
+            "delay": 1,
+            "demand": 3,
+            "sales": 0,
+            "unmet_demand": 3,
+            "ending_stock": 0,
+            "received": 7,
+            "discarded": 0,
+            "next_stock": 7,
+            "cost": 9.0
+          },
+          {
+            "opening_stock": 7,
+            "pending": [
+              0,
+              0
+            ],
+            "order": 0,
+            "delay": 1,
+            "demand": 7,
+            "sales": 7,
+            "unmet_demand": 0,
+            "ending_stock": 0,
+            "received": 0,
+            "discarded": 0,
+            "next_stock": 0,
+            "cost": 0.0
+          },
+          {
+            "opening_stock": 0,
+            "pending": [
+              0,
+              0
+            ],
+            "order": 7,
+            "delay": 1,
+            "demand": 4,
+            "sales": 0,
+            "unmet_demand": 4,
+            "ending_stock": 0,
+            "received": 7,
+            "discarded": 0,
+            "next_stock": 7,
+            "cost": 19.0
+          },
+          {
+            "opening_stock": 7,
+            "pending": [
+              0,
+              0
+            ],
+            "order": 0,
+            "delay": 3,
+            "demand": 1,
+            "sales": 1,
+            "unmet_demand": 0,
+            "ending_stock": 6,
+            "received": 0,
+            "discarded": 0,
+            "next_stock": 6,
+            "cost": 6.0
+          },
+          {
+            "opening_stock": 6,
+            "pending": [
+              0,
+              0
+            ],
+            "order": 1,
+            "delay": 3,
+            "demand": 5,
+            "sales": 5,
+            "unmet_demand": 0,
+            "ending_stock": 1,
+            "received": 0,
+            "discarded": 0,
+            "next_stock": 1,
+            "cost": 2.0
+          },
+          {
+            "opening_stock": 1,
+            "pending": [
+              0,
+              1
+            ],
+            "order": 5,
+            "delay": 2,
+            "demand": 0,
+            "sales": 0,
+            "unmet_demand": 0,
+            "ending_stock": 1,
+            "received": 0,
+            "discarded": 0,
+            "next_stock": 1,
+            "cost": 6.0
+          },
+          {
+            "opening_stock": 1,
+            "pending": [
+              6,
+              0
+            ],
+            "order": 0,
+            "delay": 3,
+            "demand": 0,
+            "sales": 0,
+            "unmet_demand": 0,
+            "ending_stock": 1,
+            "received": 6,
+            "discarded": 0,
+            "next_stock": 7,
+            "cost": 1.0
+          },
+          {
+            "opening_stock": 7,
+            "pending": [
+              0,
+              0
+            ],
+            "order": 0,
+            "delay": 3,
+            "demand": 7,
+            "sales": 7,
+            "unmet_demand": 0,
+            "ending_stock": 0,
+            "received": 0,
+            "discarded": 0,
+            "next_stock": 0,
+            "cost": 0.0
+          },
+          {
+            "opening_stock": 0,
+            "pending": [
+              0,
+              0
+            ],
+            "order": 7,
+            "delay": 1,
+            "demand": 8,
+            "sales": 0,
+            "unmet_demand": 8,
+            "ending_stock": 0,
+            "received": 7,
+            "discarded": 0,
+            "next_stock": 7,
+            "cost": 31.0
+          },
+          {
+            "opening_stock": 7,
+            "pending": [
+              0,
+              0
+            ],
+            "order": 0,
+            "delay": 1,
+            "demand": 8,
+            "sales": 7,
+            "unmet_demand": 1,
+            "ending_stock": 0,
+            "received": 0,
+            "discarded": 0,
+            "next_stock": 0,
+            "cost": 3.0
+          }
+        ]
+      }
+    },
+    "Fixed two-day delivery": {
+      "capacity": 10,
+      "policies": {
+        "DQN": [
+          {
+            "opening_stock": 5,
+            "pending": [
+              0
+            ],
+            "order": 0,
+            "delay": 2,
+            "demand": 8,
+            "sales": 5,
+            "unmet_demand": 3,
+            "ending_stock": 0,
+            "received": 0,
+            "discarded": 0,
+            "next_stock": 0,
+            "cost": 9.0
+          },
+          {
+            "opening_stock": 0,
+            "pending": [
+              0
+            ],
+            "order": 0,
+            "delay": 2,
+            "demand": 7,
+            "sales": 0,
+            "unmet_demand": 7,
+            "ending_stock": 0,
+            "received": 0,
+            "discarded": 0,
+            "next_stock": 0,
+            "cost": 21.0
+          },
+          {
+            "opening_stock": 0,
+            "pending": [
+              0
+            ],
+            "order": 0,
+            "delay": 2,
+            "demand": 3,
+            "sales": 0,
+            "unmet_demand": 3,
+            "ending_stock": 0,
+            "received": 0,
+            "discarded": 0,
+            "next_stock": 0,
+            "cost": 9.0
+          },
+          {
+            "opening_stock": 0,
+            "pending": [
+              0
+            ],
+            "order": 0,
+            "delay": 2,
+            "demand": 6,
+            "sales": 0,
+            "unmet_demand": 6,
+            "ending_stock": 0,
+            "received": 0,
+            "discarded": 0,
+            "next_stock": 0,
+            "cost": 18.0
+          },
+          {
+            "opening_stock": 0,
+            "pending": [
+              0
+            ],
+            "order": 0,
+            "delay": 2,
+            "demand": 2,
+            "sales": 0,
+            "unmet_demand": 2,
+            "ending_stock": 0,
+            "received": 0,
+            "discarded": 0,
+            "next_stock": 0,
+            "cost": 6.0
+          },
+          {
+            "opening_stock": 0,
+            "pending": [
+              0
+            ],
+            "order": 2,
+            "delay": 2,
+            "demand": 4,
+            "sales": 0,
+            "unmet_demand": 4,
+            "ending_stock": 0,
+            "received": 0,
+            "discarded": 0,
+            "next_stock": 0,
+            "cost": 14.0
+          },
+          {
+            "opening_stock": 0,
+            "pending": [
+              2
+            ],
+            "order": 2,
+            "delay": 2,
+            "demand": 8,
+            "sales": 0,
+            "unmet_demand": 8,
+            "ending_stock": 0,
+            "received": 2,
+            "discarded": 0,
+            "next_stock": 2,
+            "cost": 26.0
+          },
+          {
+            "opening_stock": 2,
+            "pending": [
+              2
+            ],
+            "order": 0,
+            "delay": 2,
+            "demand": 3,
+            "sales": 2,
+            "unmet_demand": 1,
+            "ending_stock": 0,
+            "received": 2,
+            "discarded": 0,
+            "next_stock": 2,
+            "cost": 3.0
+          },
+          {
+            "opening_stock": 2,
+            "pending": [
+              0
+            ],
+            "order": 0,
+            "delay": 2,
+            "demand": 5,
+            "sales": 2,
+            "unmet_demand": 3,
+            "ending_stock": 0,
+            "received": 0,
+            "discarded": 0,
+            "next_stock": 0,
+            "cost": 9.0
+          },
+          {
+            "opening_stock": 0,
+            "pending": [
+              0
+            ],
+            "order": 0,
+            "delay": 2,
+            "demand": 5,
+            "sales": 0,
+            "unmet_demand": 5,
+            "ending_stock": 0,
+            "received": 0,
+            "discarded": 0,
+            "next_stock": 0,
+            "cost": 15.0
+          },
+          {
+            "opening_stock": 0,
+            "pending": [
+              0
+            ],
+            "order": 0,
+            "delay": 2,
+            "demand": 1,
+            "sales": 0,
+            "unmet_demand": 1,
+            "ending_stock": 0,
+            "received": 0,
+            "discarded": 0,
+            "next_stock": 0,
+            "cost": 3.0
+          },
+          {
+            "opening_stock": 0,
+            "pending": [
+              0
+            ],
+            "order": 0,
+            "delay": 2,
+            "demand": 1,
+            "sales": 0,
+            "unmet_demand": 1,
+            "ending_stock": 0,
+            "received": 0,
+            "discarded": 0,
+            "next_stock": 0,
+            "cost": 3.0
+          },
+          {
+            "opening_stock": 0,
+            "pending": [
+              0
+            ],
+            "order": 0,
+            "delay": 2,
+            "demand": 6,
+            "sales": 0,
+            "unmet_demand": 6,
+            "ending_stock": 0,
+            "received": 0,
+            "discarded": 0,
+            "next_stock": 0,
+            "cost": 18.0
+          },
+          {
+            "opening_stock": 0,
+            "pending": [
+              0
+            ],
+            "order": 0,
+            "delay": 2,
+            "demand": 0,
+            "sales": 0,
+            "unmet_demand": 0,
+            "ending_stock": 0,
+            "received": 0,
+            "discarded": 0,
+            "next_stock": 0,
+            "cost": 0.0
+          },
+          {
+            "opening_stock": 0,
+            "pending": [
+              0
+            ],
+            "order": 2,
+            "delay": 2,
+            "demand": 1,
+            "sales": 0,
+            "unmet_demand": 1,
+            "ending_stock": 0,
+            "received": 0,
+            "discarded": 0,
+            "next_stock": 0,
+            "cost": 5.0
+          },
+          {
+            "opening_stock": 0,
+            "pending": [
+              2
+            ],
+            "order": 2,
+            "delay": 2,
+            "demand": 7,
+            "sales": 0,
+            "unmet_demand": 7,
+            "ending_stock": 0,
+            "received": 2,
+            "discarded": 0,
+            "next_stock": 2,
+            "cost": 23.0
+          },
+          {
+            "opening_stock": 2,
+            "pending": [
+              2
+            ],
+            "order": 0,
+            "delay": 2,
+            "demand": 3,
+            "sales": 2,
+            "unmet_demand": 1,
+            "ending_stock": 0,
+            "received": 2,
+            "discarded": 0,
+            "next_stock": 2,
+            "cost": 3.0
+          },
+          {
+            "opening_stock": 2,
+            "pending": [
+              0
+            ],
+            "order": 0,
+            "delay": 2,
+            "demand": 7,
+            "sales": 2,
+            "unmet_demand": 5,
+            "ending_stock": 0,
+            "received": 0,
+            "discarded": 0,
+            "next_stock": 0,
+            "cost": 15.0
+          },
+          {
+            "opening_stock": 0,
+            "pending": [
+              0
+            ],
+            "order": 2,
+            "delay": 2,
+            "demand": 7,
+            "sales": 0,
+            "unmet_demand": 7,
+            "ending_stock": 0,
+            "received": 0,
+            "discarded": 0,
+            "next_stock": 0,
+            "cost": 23.0
+          },
+          {
+            "opening_stock": 0,
+            "pending": [
+              2
+            ],
+            "order": 2,
+            "delay": 2,
+            "demand": 5,
+            "sales": 0,
+            "unmet_demand": 5,
+            "ending_stock": 0,
+            "received": 2,
+            "discarded": 0,
+            "next_stock": 2,
+            "cost": 17.0
+          },
+          {
+            "opening_stock": 2,
+            "pending": [
+              2
+            ],
+            "order": 0,
+            "delay": 2,
+            "demand": 3,
+            "sales": 2,
+            "unmet_demand": 1,
+            "ending_stock": 0,
+            "received": 2,
+            "discarded": 0,
+            "next_stock": 2,
+            "cost": 3.0
+          },
+          {
+            "opening_stock": 2,
+            "pending": [
+              0
+            ],
+            "order": 0,
+            "delay": 2,
+            "demand": 7,
+            "sales": 2,
+            "unmet_demand": 5,
+            "ending_stock": 0,
+            "received": 0,
+            "discarded": 0,
+            "next_stock": 0,
+            "cost": 15.0
+          },
+          {
+            "opening_stock": 0,
+            "pending": [
+              0
+            ],
+            "order": 2,
+            "delay": 2,
+            "demand": 4,
+            "sales": 0,
+            "unmet_demand": 4,
+            "ending_stock": 0,
+            "received": 0,
+            "discarded": 0,
+            "next_stock": 0,
+            "cost": 14.0
+          },
+          {
+            "opening_stock": 0,
+            "pending": [
+              2
+            ],
+            "order": 2,
+            "delay": 2,
+            "demand": 1,
+            "sales": 0,
+            "unmet_demand": 1,
+            "ending_stock": 0,
+            "received": 2,
+            "discarded": 0,
+            "next_stock": 2,
+            "cost": 5.0
+          },
+          {
+            "opening_stock": 2,
+            "pending": [
+              2
+            ],
+            "order": 0,
+            "delay": 2,
+            "demand": 5,
+            "sales": 2,
+            "unmet_demand": 3,
+            "ending_stock": 0,
+            "received": 2,
+            "discarded": 0,
+            "next_stock": 2,
+            "cost": 9.0
+          },
+          {
+            "opening_stock": 2,
+            "pending": [
+              0
+            ],
+            "order": 0,
+            "delay": 2,
+            "demand": 0,
+            "sales": 0,
+            "unmet_demand": 0,
+            "ending_stock": 2,
+            "received": 0,
+            "discarded": 0,
+            "next_stock": 2,
+            "cost": 2.0
+          },
+          {
+            "opening_stock": 2,
+            "pending": [
+              0
+            ],
+            "order": 0,
+            "delay": 2,
+            "demand": 0,
+            "sales": 0,
+            "unmet_demand": 0,
+            "ending_stock": 2,
+            "received": 0,
+            "discarded": 0,
+            "next_stock": 2,
+            "cost": 2.0
+          },
+          {
+            "opening_stock": 2,
+            "pending": [
+              0
+            ],
+            "order": 0,
+            "delay": 2,
+            "demand": 7,
+            "sales": 2,
+            "unmet_demand": 5,
+            "ending_stock": 0,
+            "received": 0,
+            "discarded": 0,
+            "next_stock": 0,
+            "cost": 15.0
+          },
+          {
+            "opening_stock": 0,
+            "pending": [
+              0
+            ],
+            "order": 0,
+            "delay": 2,
+            "demand": 8,
+            "sales": 0,
+            "unmet_demand": 8,
+            "ending_stock": 0,
+            "received": 0,
+            "discarded": 0,
+            "next_stock": 0,
+            "cost": 24.0
+          },
+          {
+            "opening_stock": 0,
+            "pending": [
+              0
+            ],
+            "order": 2,
+            "delay": 2,
+            "demand": 8,
+            "sales": 0,
+            "unmet_demand": 8,
+            "ending_stock": 0,
+            "received": 0,
+            "discarded": 0,
+            "next_stock": 0,
+            "cost": 26.0
+          }
+        ],
+        "PPO": [
+          {
+            "opening_stock": 5,
+            "pending": [
+              0
+            ],
+            "order": 2,
+            "delay": 2,
+            "demand": 8,
+            "sales": 5,
+            "unmet_demand": 3,
+            "ending_stock": 0,
+            "received": 0,
+            "discarded": 0,
+            "next_stock": 0,
+            "cost": 11.0
+          },
+          {
+            "opening_stock": 0,
+            "pending": [
+              2
+            ],
+            "order": 5,
+            "delay": 2,
+            "demand": 7,
+            "sales": 0,
+            "unmet_demand": 7,
+            "ending_stock": 0,
+            "received": 2,
+            "discarded": 0,
+            "next_stock": 2,
+            "cost": 26.0
+          },
+          {
+            "opening_stock": 2,
+            "pending": [
+              5
+            ],
+            "order": 2,
+            "delay": 2,
+            "demand": 3,
+            "sales": 2,
+            "unmet_demand": 1,
+            "ending_stock": 0,
+            "received": 5,
+            "discarded": 0,
+            "next_stock": 5,
+            "cost": 5.0
+          },
+          {
+            "opening_stock": 5,
+            "pending": [
+              2
+            ],
+            "order": 5,
+            "delay": 2,
+            "demand": 6,
+            "sales": 5,
+            "unmet_demand": 1,
+            "ending_stock": 0,
+            "received": 2,
+            "discarded": 0,
+            "next_stock": 2,
+            "cost": 8.0
+          },
+          {
+            "opening_stock": 2,
+            "pending": [
+              5
+            ],
+            "order": 2,
+            "delay": 2,
+            "demand": 2,
+            "sales": 2,
+            "unmet_demand": 0,
+            "ending_stock": 0,
+            "received": 5,
+            "discarded": 0,
+            "next_stock": 5,
+            "cost": 2.0
+          },
+          {
+            "opening_stock": 5,
+            "pending": [
+              2
+            ],
+            "order": 5,
+            "delay": 2,
+            "demand": 4,
+            "sales": 4,
+            "unmet_demand": 0,
+            "ending_stock": 1,
+            "received": 2,
+            "discarded": 0,
+            "next_stock": 3,
+            "cost": 6.0
+          },
+          {
+            "opening_stock": 3,
+            "pending": [
+              5
+            ],
+            "order": 5,
+            "delay": 2,
+            "demand": 8,
+            "sales": 3,
+            "unmet_demand": 5,
+            "ending_stock": 0,
+            "received": 5,
+            "discarded": 0,
+            "next_stock": 5,
+            "cost": 20.0
+          },
+          {
+            "opening_stock": 5,
+            "pending": [
+              5
+            ],
+            "order": 5,
+            "delay": 2,
+            "demand": 3,
+            "sales": 3,
+            "unmet_demand": 0,
+            "ending_stock": 2,
+            "received": 5,
+            "discarded": 0,
+            "next_stock": 7,
+            "cost": 7.0
+          },
+          {
+            "opening_stock": 7,
+            "pending": [
+              5
+            ],
+            "order": 5,
+            "delay": 2,
+            "demand": 5,
+            "sales": 5,
+            "unmet_demand": 0,
+            "ending_stock": 2,
+            "received": 5,
+            "discarded": 0,
+            "next_stock": 7,
+            "cost": 7.0
+          },
+          {
+            "opening_stock": 7,
+            "pending": [
+              5
+            ],
+            "order": 5,
+            "delay": 2,
+            "demand": 5,
+            "sales": 5,
+            "unmet_demand": 0,
+            "ending_stock": 2,
+            "received": 5,
+            "discarded": 0,
+            "next_stock": 7,
+            "cost": 7.0
+          },
+          {
+            "opening_stock": 7,
+            "pending": [
+              5
+            ],
+            "order": 2,
+            "delay": 2,
+            "demand": 1,
+            "sales": 1,
+            "unmet_demand": 0,
+            "ending_stock": 6,
+            "received": 4,
+            "discarded": 1,
+            "next_stock": 10,
+            "cost": 8.0
+          },
+          {
+            "opening_stock": 10,
+            "pending": [
+              2
+            ],
+            "order": 5,
+            "delay": 2,
+            "demand": 1,
+            "sales": 1,
+            "unmet_demand": 0,
+            "ending_stock": 9,
+            "received": 1,
+            "discarded": 1,
+            "next_stock": 10,
+            "cost": 14.0
+          },
+          {
+            "opening_stock": 10,
+            "pending": [
+              5
+            ],
+            "order": 2,
+            "delay": 2,
+            "demand": 6,
+            "sales": 6,
+            "unmet_demand": 0,
+            "ending_stock": 4,
+            "received": 5,
+            "discarded": 0,
+            "next_stock": 9,
+            "cost": 6.0
+          },
+          {
+            "opening_stock": 9,
+            "pending": [
+              2
+            ],
+            "order": 5,
+            "delay": 2,
+            "demand": 0,
+            "sales": 0,
+            "unmet_demand": 0,
+            "ending_stock": 9,
+            "received": 1,
+            "discarded": 1,
+            "next_stock": 10,
+            "cost": 14.0
+          },
+          {
+            "opening_stock": 10,
+            "pending": [
+              5
+            ],
+            "order": 0,
+            "delay": 2,
+            "demand": 1,
+            "sales": 1,
+            "unmet_demand": 0,
+            "ending_stock": 9,
+            "received": 1,
+            "discarded": 4,
+            "next_stock": 10,
+            "cost": 9.0
+          },
+          {
+            "opening_stock": 10,
+            "pending": [
+              0
+            ],
+            "order": 2,
+            "delay": 2,
+            "demand": 7,
+            "sales": 7,
+            "unmet_demand": 0,
+            "ending_stock": 3,
+            "received": 0,
+            "discarded": 0,
+            "next_stock": 3,
+            "cost": 5.0
+          },
+          {
+            "opening_stock": 3,
+            "pending": [
+              2
+            ],
+            "order": 5,
+            "delay": 2,
+            "demand": 3,
+            "sales": 3,
+            "unmet_demand": 0,
+            "ending_stock": 0,
+            "received": 2,
+            "discarded": 0,
+            "next_stock": 2,
+            "cost": 5.0
+          },
+          {
+            "opening_stock": 2,
+            "pending": [
+              5
+            ],
+            "order": 2,
+            "delay": 2,
+            "demand": 7,
+            "sales": 2,
+            "unmet_demand": 5,
+            "ending_stock": 0,
+            "received": 5,
+            "discarded": 0,
+            "next_stock": 5,
+            "cost": 17.0
+          },
+          {
+            "opening_stock": 5,
+            "pending": [
+              2
+            ],
+            "order": 5,
+            "delay": 2,
+            "demand": 7,
+            "sales": 5,
+            "unmet_demand": 2,
+            "ending_stock": 0,
+            "received": 2,
+            "discarded": 0,
+            "next_stock": 2,
+            "cost": 11.0
+          },
+          {
+            "opening_stock": 2,
+            "pending": [
+              5
+            ],
+            "order": 2,
+            "delay": 2,
+            "demand": 5,
+            "sales": 2,
+            "unmet_demand": 3,
+            "ending_stock": 0,
+            "received": 5,
+            "discarded": 0,
+            "next_stock": 5,
+            "cost": 11.0
+          },
+          {
+            "opening_stock": 5,
+            "pending": [
+              2
+            ],
+            "order": 5,
+            "delay": 2,
+            "demand": 3,
+            "sales": 3,
+            "unmet_demand": 0,
+            "ending_stock": 2,
+            "received": 2,
+            "discarded": 0,
+            "next_stock": 4,
+            "cost": 7.0
+          },
+          {
+            "opening_stock": 4,
+            "pending": [
+              5
+            ],
+            "order": 5,
+            "delay": 2,
+            "demand": 7,
+            "sales": 4,
+            "unmet_demand": 3,
+            "ending_stock": 0,
+            "received": 5,
+            "discarded": 0,
+            "next_stock": 5,
+            "cost": 14.0
+          },
+          {
+            "opening_stock": 5,
+            "pending": [
+              5
+            ],
+            "order": 5,
+            "delay": 2,
+            "demand": 4,
+            "sales": 4,
+            "unmet_demand": 0,
+            "ending_stock": 1,
+            "received": 5,
+            "discarded": 0,
+            "next_stock": 6,
+            "cost": 6.0
+          },
+          {
+            "opening_stock": 6,
+            "pending": [
+              5
+            ],
+            "order": 5,
+            "delay": 2,
+            "demand": 1,
+            "sales": 1,
+            "unmet_demand": 0,
+            "ending_stock": 5,
+            "received": 5,
+            "discarded": 0,
+            "next_stock": 10,
+            "cost": 10.0
+          },
+          {
+            "opening_stock": 10,
+            "pending": [
+              5
+            ],
+            "order": 0,
+            "delay": 2,
+            "demand": 5,
+            "sales": 5,
+            "unmet_demand": 0,
+            "ending_stock": 5,
+            "received": 5,
+            "discarded": 0,
+            "next_stock": 10,
+            "cost": 5.0
+          },
+          {
+            "opening_stock": 10,
+            "pending": [
+              0
+            ],
+            "order": 2,
+            "delay": 2,
+            "demand": 0,
+            "sales": 0,
+            "unmet_demand": 0,
+            "ending_stock": 10,
+            "received": 0,
+            "discarded": 0,
+            "next_stock": 10,
+            "cost": 12.0
+          },
+          {
+            "opening_stock": 10,
+            "pending": [
+              2
+            ],
+            "order": 2,
+            "delay": 2,
+            "demand": 0,
+            "sales": 0,
+            "unmet_demand": 0,
+            "ending_stock": 10,
+            "received": 0,
+            "discarded": 2,
+            "next_stock": 10,
+            "cost": 12.0
+          },
+          {
+            "opening_stock": 10,
+            "pending": [
+              2
+            ],
+            "order": 5,
+            "delay": 2,
+            "demand": 7,
+            "sales": 7,
+            "unmet_demand": 0,
+            "ending_stock": 3,
+            "received": 2,
+            "discarded": 0,
+            "next_stock": 5,
+            "cost": 8.0
+          },
+          {
+            "opening_stock": 5,
+            "pending": [
+              5
+            ],
+            "order": 2,
+            "delay": 2,
+            "demand": 8,
+            "sales": 5,
+            "unmet_demand": 3,
+            "ending_stock": 0,
+            "received": 5,
+            "discarded": 0,
+            "next_stock": 5,
+            "cost": 11.0
+          },
+          {
+            "opening_stock": 5,
+            "pending": [
+              2
+            ],
+            "order": 5,
+            "delay": 2,
+            "demand": 8,
+            "sales": 5,
+            "unmet_demand": 3,
+            "ending_stock": 0,
+            "received": 0,
+            "discarded": 0,
+            "next_stock": 0,
+            "cost": 14.0
+          }
+        ],
+        "Order up to": [
+          {
+            "opening_stock": 5,
+            "pending": [
+              0
+            ],
+            "order": 2,
+            "delay": 2,
+            "demand": 8,
+            "sales": 5,
+            "unmet_demand": 3,
+            "ending_stock": 0,
+            "received": 0,
+            "discarded": 0,
+            "next_stock": 0,
+            "cost": 11.0
+          },
+          {
+            "opening_stock": 0,
+            "pending": [
+              2
+            ],
+            "order": 5,
+            "delay": 2,
+            "demand": 7,
+            "sales": 0,
+            "unmet_demand": 7,
+            "ending_stock": 0,
+            "received": 2,
+            "discarded": 0,
+            "next_stock": 2,
+            "cost": 26.0
+          },
+          {
+            "opening_stock": 2,
+            "pending": [
+              5
+            ],
+            "order": 0,
+            "delay": 2,
+            "demand": 3,
+            "sales": 2,
+            "unmet_demand": 1,
+            "ending_stock": 0,
+            "received": 5,
+            "discarded": 0,
+            "next_stock": 5,
+            "cost": 3.0
+          },
+          {
+            "opening_stock": 5,
+            "pending": [
+              0
+            ],
+            "order": 2,
+            "delay": 2,
+            "demand": 6,
+            "sales": 5,
+            "unmet_demand": 1,
+            "ending_stock": 0,
+            "received": 0,
+            "discarded": 0,
+            "next_stock": 0,
+            "cost": 5.0
+          },
+          {
+            "opening_stock": 0,
+            "pending": [
+              2
+            ],
+            "order": 5,
+            "delay": 2,
+            "demand": 2,
+            "sales": 0,
+            "unmet_demand": 2,
+            "ending_stock": 0,
+            "received": 2,
+            "discarded": 0,
+            "next_stock": 2,
+            "cost": 11.0
+          },
+          {
+            "opening_stock": 2,
+            "pending": [
+              5
+            ],
+            "order": 0,
+            "delay": 2,
+            "demand": 4,
+            "sales": 2,
+            "unmet_demand": 2,
+            "ending_stock": 0,
+            "received": 5,
+            "discarded": 0,
+            "next_stock": 5,
+            "cost": 6.0
+          },
+          {
+            "opening_stock": 5,
+            "pending": [
+              0
+            ],
+            "order": 2,
+            "delay": 2,
+            "demand": 8,
+            "sales": 5,
+            "unmet_demand": 3,
+            "ending_stock": 0,
+            "received": 0,
+            "discarded": 0,
+            "next_stock": 0,
+            "cost": 11.0
+          },
+          {
+            "opening_stock": 0,
+            "pending": [
+              2
+            ],
+            "order": 5,
+            "delay": 2,
+            "demand": 3,
+            "sales": 0,
+            "unmet_demand": 3,
+            "ending_stock": 0,
+            "received": 2,
+            "discarded": 0,
+            "next_stock": 2,
+            "cost": 14.0
+          },
+          {
+            "opening_stock": 2,
+            "pending": [
+              5
+            ],
+            "order": 0,
+            "delay": 2,
+            "demand": 5,
+            "sales": 2,
+            "unmet_demand": 3,
+            "ending_stock": 0,
+            "received": 5,
+            "discarded": 0,
+            "next_stock": 5,
+            "cost": 9.0
+          },
+          {
+            "opening_stock": 5,
+            "pending": [
+              0
+            ],
+            "order": 2,
+            "delay": 2,
+            "demand": 5,
+            "sales": 5,
+            "unmet_demand": 0,
+            "ending_stock": 0,
+            "received": 0,
+            "discarded": 0,
+            "next_stock": 0,
+            "cost": 2.0
+          },
+          {
+            "opening_stock": 0,
+            "pending": [
+              2
+            ],
+            "order": 5,
+            "delay": 2,
+            "demand": 1,
+            "sales": 0,
+            "unmet_demand": 1,
+            "ending_stock": 0,
+            "received": 2,
+            "discarded": 0,
+            "next_stock": 2,
+            "cost": 8.0
+          },
+          {
+            "opening_stock": 2,
+            "pending": [
+              5
+            ],
+            "order": 0,
+            "delay": 2,
+            "demand": 1,
+            "sales": 1,
+            "unmet_demand": 0,
+            "ending_stock": 1,
+            "received": 5,
+            "discarded": 0,
+            "next_stock": 6,
+            "cost": 1.0
+          },
+          {
+            "opening_stock": 6,
+            "pending": [
+              0
+            ],
+            "order": 1,
+            "delay": 2,
+            "demand": 6,
+            "sales": 6,
+            "unmet_demand": 0,
+            "ending_stock": 0,
+            "received": 0,
+            "discarded": 0,
+            "next_stock": 0,
+            "cost": 1.0
+          },
+          {
+            "opening_stock": 0,
+            "pending": [
+              1
+            ],
+            "order": 6,
+            "delay": 2,
+            "demand": 0,
+            "sales": 0,
+            "unmet_demand": 0,
+            "ending_stock": 0,
+            "received": 1,
+            "discarded": 0,
+            "next_stock": 1,
+            "cost": 6.0
+          },
+          {
+            "opening_stock": 1,
+            "pending": [
+              6
+            ],
+            "order": 0,
+            "delay": 2,
+            "demand": 1,
+            "sales": 1,
+            "unmet_demand": 0,
+            "ending_stock": 0,
+            "received": 6,
+            "discarded": 0,
+            "next_stock": 6,
+            "cost": 0.0
+          },
+          {
+            "opening_stock": 6,
+            "pending": [
+              0
+            ],
+            "order": 1,
+            "delay": 2,
+            "demand": 7,
+            "sales": 6,
+            "unmet_demand": 1,
+            "ending_stock": 0,
+            "received": 0,
+            "discarded": 0,
+            "next_stock": 0,
+            "cost": 4.0
+          },
+          {
+            "opening_stock": 0,
+            "pending": [
+              1
+            ],
+            "order": 6,
+            "delay": 2,
+            "demand": 3,
+            "sales": 0,
+            "unmet_demand": 3,
+            "ending_stock": 0,
+            "received": 1,
+            "discarded": 0,
+            "next_stock": 1,
+            "cost": 15.0
+          },
+          {
+            "opening_stock": 1,
+            "pending": [
+              6
+            ],
+            "order": 0,
+            "delay": 2,
+            "demand": 7,
+            "sales": 1,
+            "unmet_demand": 6,
+            "ending_stock": 0,
+            "received": 6,
+            "discarded": 0,
+            "next_stock": 6,
+            "cost": 18.0
+          },
+          {
+            "opening_stock": 6,
+            "pending": [
+              0
+            ],
+            "order": 1,
+            "delay": 2,
+            "demand": 7,
+            "sales": 6,
+            "unmet_demand": 1,
+            "ending_stock": 0,
+            "received": 0,
+            "discarded": 0,
+            "next_stock": 0,
+            "cost": 4.0
+          },
+          {
+            "opening_stock": 0,
+            "pending": [
+              1
+            ],
+            "order": 6,
+            "delay": 2,
+            "demand": 5,
+            "sales": 0,
+            "unmet_demand": 5,
+            "ending_stock": 0,
+            "received": 1,
+            "discarded": 0,
+            "next_stock": 1,
+            "cost": 21.0
+          },
+          {
+            "opening_stock": 1,
+            "pending": [
+              6
+            ],
+            "order": 0,
+            "delay": 2,
+            "demand": 3,
+            "sales": 1,
+            "unmet_demand": 2,
+            "ending_stock": 0,
+            "received": 6,
+            "discarded": 0,
+            "next_stock": 6,
+            "cost": 6.0
+          },
+          {
+            "opening_stock": 6,
+            "pending": [
+              0
+            ],
+            "order": 1,
+            "delay": 2,
+            "demand": 7,
+            "sales": 6,
+            "unmet_demand": 1,
+            "ending_stock": 0,
+            "received": 0,
+            "discarded": 0,
+            "next_stock": 0,
+            "cost": 4.0
+          },
+          {
+            "opening_stock": 0,
+            "pending": [
+              1
+            ],
+            "order": 6,
+            "delay": 2,
+            "demand": 4,
+            "sales": 0,
+            "unmet_demand": 4,
+            "ending_stock": 0,
+            "received": 1,
+            "discarded": 0,
+            "next_stock": 1,
+            "cost": 18.0
+          },
+          {
+            "opening_stock": 1,
+            "pending": [
+              6
+            ],
+            "order": 0,
+            "delay": 2,
+            "demand": 1,
+            "sales": 1,
+            "unmet_demand": 0,
+            "ending_stock": 0,
+            "received": 6,
+            "discarded": 0,
+            "next_stock": 6,
+            "cost": 0.0
+          },
+          {
+            "opening_stock": 6,
+            "pending": [
+              0
+            ],
+            "order": 1,
+            "delay": 2,
+            "demand": 5,
+            "sales": 5,
+            "unmet_demand": 0,
+            "ending_stock": 1,
+            "received": 0,
+            "discarded": 0,
+            "next_stock": 1,
+            "cost": 2.0
+          },
+          {
+            "opening_stock": 1,
+            "pending": [
+              1
+            ],
+            "order": 5,
+            "delay": 2,
+            "demand": 0,
+            "sales": 0,
+            "unmet_demand": 0,
+            "ending_stock": 1,
+            "received": 1,
+            "discarded": 0,
+            "next_stock": 2,
+            "cost": 6.0
+          },
+          {
+            "opening_stock": 2,
+            "pending": [
+              5
+            ],
+            "order": 0,
+            "delay": 2,
+            "demand": 0,
+            "sales": 0,
+            "unmet_demand": 0,
+            "ending_stock": 2,
+            "received": 5,
+            "discarded": 0,
+            "next_stock": 7,
+            "cost": 2.0
+          },
+          {
+            "opening_stock": 7,
+            "pending": [
+              0
+            ],
+            "order": 0,
+            "delay": 2,
+            "demand": 7,
+            "sales": 7,
+            "unmet_demand": 0,
+            "ending_stock": 0,
+            "received": 0,
+            "discarded": 0,
+            "next_stock": 0,
+            "cost": 0.0
+          },
+          {
+            "opening_stock": 0,
+            "pending": [
+              0
+            ],
+            "order": 7,
+            "delay": 2,
+            "demand": 8,
+            "sales": 0,
+            "unmet_demand": 8,
+            "ending_stock": 0,
+            "received": 0,
+            "discarded": 0,
+            "next_stock": 0,
+            "cost": 31.0
+          },
+          {
+            "opening_stock": 0,
+            "pending": [
+              7
+            ],
+            "order": 0,
+            "delay": 2,
+            "demand": 8,
+            "sales": 0,
+            "unmet_demand": 8,
+            "ending_stock": 0,
+            "received": 0,
+            "discarded": 0,
+            "next_stock": 0,
+            "cost": 24.0
+          }
+        ]
+      }
+    }
+  }
+}
