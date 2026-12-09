@@ -19,7 +19,7 @@ Before advancing, in order:
 7. Provide self-contained lesson notes and worked examples. Ask conceptual questions only when the learner requests practice.
 8. Wait for the learner to request the next lesson or explicitly approve the next implementation milestone.
 
-The initialization handoff is defined in [PROGRESS.md](docs/PROGRESS.md). The first lesson requires approval.
+The initialization handoff is defined in the local `docs/PROGRESS.md` when available. The first lesson requires approval.
 
 ## C. Teaching Before Coding
 
@@ -49,7 +49,7 @@ When something fails, explain the error and show the evidence used to identify i
 
 ## H. Documentation Rules
 
-After each completed step, update the relevant files in [docs/](docs/). Keep entries concise enough to review and detailed enough to study from. Record work actually completed. Mark proposals explicitly and never invent experiments, debugging stories, decisions, or results.
+After each completed step, update the relevant local files in `docs/` when available. Keep entries concise enough to review and detailed enough to study from. Record work actually completed. Mark proposals explicitly and never invent experiments, debugging stories, decisions, or results.
 
 ## I. Interview Preparation
 
@@ -61,6 +61,6 @@ Work on one small milestone at a time. Complete and test the simulator and tradi
 
 ## K. Session Continuity
 
-At the beginning of each coding session, read this file, [PROGRESS.md](docs/PROGRESS.md), and the latest [learning journal](docs/LEARNING_JOURNAL.md) entries. Inspect relevant existing code, identify the active phase, summarize the current status, and ask what the learner wants to work on. A new session does not authorize implementation.
+At the beginning of each coding session, read this file and review the local `docs/PROGRESS.md` and `docs/LEARNING_JOURNAL.md` entries when available. Inspect relevant existing code, identify the active phase, summarize the current status, and ask what the learner wants to work on. A new session does not authorize implementation.
 
-After each approved development step, update `docs/PROGRESS.md` with completed work, tests and outcomes, unresolved issues, and the next proposed action.
+After each approved development step, update the local `docs/PROGRESS.md` when available with completed work, tests and outcomes, unresolved issues, and the next proposed action.

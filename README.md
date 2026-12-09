@@ -51,9 +51,9 @@ The training commands save the models locally. The evaluation commands create `r
 
 ### Main result
 
-Across the longer-delivery comparison, the hand-written order-up-to policy had the lowest average cost and fewest average missed units. For fixed two-day deliveries, it averaged **254.45 cost** and **56.90 missed units** per 30-day run. The averages for DQN were **292.85** and **83.00**, and for PPO they were **278.78** and **61.33**. The agent figures average three training runs per method. See the [experiment log](docs/EXPERIMENT_LOG.md) for model settings, variability, and the variable-delivery comparison.
+Across the longer-delivery comparison, the hand-written order-up-to policy had the lowest average cost and fewest average missed units. For fixed two-day deliveries, it averaged **254.45 cost** and **56.90 missed units** per 30-day run. The averages for DQN were **292.85** and **83.00**, and for PPO they were **278.78** and **61.33**. The agent figures average three training runs per method. Under variable deliveries, order up to also led on average with a cost of 266.15 and 58.30 missed units. The [evaluation script](scripts/evaluate_delayed_agents.py) reproduces both comparisons and reports results for each model and test seed.
 
-The warehouse simulation covers one product. The supplier confirms an arrival date after each order. These experiments show how the specific trained models handled the tested warehouse conditions. The [project walkthrough](docs/INTERVIEW_NOTES.md#project-walkthrough) explains the design choices, results, and limitations.
+The warehouse simulation covers one product. The supplier confirms an arrival date after each order. These experiments show how the specific trained models handled the tested warehouse conditions. The agents were trained for 4,000 simulated days per run in the longer-delivery experiment. The results apply to the tested models and warehouse settings.
 
 ## Run the simulator
 
@@ -77,7 +77,7 @@ for order in (4, 0):
 env.close()
 ```
 
-The observation is `[available_stock, days_remaining]`. This example gives `[4, 1]` with reward `-10.0`, then `[1, 0]` with reward `-1.0`. See the [simulator design](docs/PHASE_1_SIMULATOR_DESIGN.md) for the daily sequence, costs, and five-day walkthrough.
+The observation is `[available_stock, days_remaining]`. This example gives `[4, 1]` with reward `-10.0`, then `[1, 0]` with reward `-1.0`. The warehouse charges for orders, leftover stock, and missed sales. The [simulator implementation](src/optistock/environments/inventory.py) defines the daily sequence and default costs.
 
 
 ## Try the fixed-quantity baseline
@@ -176,7 +176,7 @@ With the optional DQN dependencies installed, run:
 python scripts/train_dqn.py
 ```
 
-This uses seed 33 to train for 1,000 simulated days, checks that the network weights changed, and writes `results/dqn_smoke.zip`. Run the script again to replace that local checkpoint. The script reloads the saved model and checks its orders against the original model across a 30-day episode with a different seed. See the [experiment log](docs/EXPERIMENT_LOG.md) for settings and results.
+This uses seed 33 to train for 1,000 simulated days, checks that the network weights changed, and writes `results/dqn_smoke.zip`. Run the script again to replace that local checkpoint. The script reloads the saved model and checks its orders against the original model across a 30-day episode with a different seed. The [DQN training script](scripts/train_dqn.py) contains the training and reload settings.
 
 
 ## Evaluate the saved DQN model
@@ -187,7 +187,7 @@ After creating the checkpoint with the training script, run:
 python scripts/evaluate_dqn.py
 ```
 
-The script uses the saved model and both ordering rules on the same ten 30-day demand scenarios. It prints each scenario's total cost and missed demand, plus an average and sample standard deviation across scenarios. See the [experiment log](docs/EXPERIMENT_LOG.md) for the recorded comparison.
+The script uses the saved model and both ordering rules on the same ten 30-day demand scenarios. It prints each scenario's total cost and missed demand, plus an average and sample standard deviation across scenarios.
 
 
 ## Check the PPO connection
@@ -219,7 +219,7 @@ With the optional reinforcement learning dependencies installed, run:
 python scripts/train_ppo.py
 ```
 
-PPO learns from four groups of 250 simulated days using training seed 33. The script checks that the part of the network that chooses orders changed, then saves or replaces the local model at `results/ppo_smoke.zip`. It reloads the model and checks that it chooses the same valid orders as the original model over a 30-day run with seed 1001. See the [experiment log](docs/EXPERIMENT_LOG.md) for the settings.
+PPO learns from four groups of 250 simulated days using training seed 33. The script checks that the part of the network that chooses orders changed, then saves or replaces the local model at `results/ppo_smoke.zip`. It reloads the model and checks that it chooses the same valid orders as the original model over a 30-day run with seed 1001. The [PPO training script](scripts/train_ppo.py) contains the settings used for this run.
 
 
 ## Compare PPO, DQN, and the ordering rules
@@ -230,7 +230,7 @@ After training both agents, run:
 python scripts/evaluate_ppo.py
 ```
 
-Both saved agents and the two ordering rules run through the same ten 30-day demand scenarios. The script reports the cost and missed units for each run, plus their averages and sample standard deviations. The recorded results and settings are in the [experiment log](docs/EXPERIMENT_LOG.md).
+Both saved agents and the two ordering rules run through the same ten 30-day demand scenarios. The script reports the cost and missed units for each run, plus their averages and sample standard deviations.
 
 
 ## Test policies under harder conditions
@@ -243,7 +243,7 @@ python scripts/evaluate_robustness.py
 
 The script replays 20 matched seeds under standard demand, higher demand, fixed two-day deliveries, and variable one- to three-day deliveries. The saved agents run in the first two cases, which use their original observation format. The traditional rules run in all four cases.
 
-The per-episode results, settings, and checkpoint checksums are saved locally in `results/robustness.json`. The script replaces this report on each run. See the [experiment log](docs/EXPERIMENT_LOG.md) for the recorded results.
+The per-episode results, settings, and checkpoint checksums are saved locally in `results/robustness.json`. The script replaces this report on each run.
 
 
 ## Train and test agents with longer deliveries
@@ -273,6 +273,14 @@ Choose an experiment and warehouse condition to compare average cost and missed 
 
 Training, reload checks, and final comparisons use separate seeds. The evaluator compares saved models against traditional baselines on matched demand and supplier scenarios. The reports measure cost and missed units, with averages and variability across runs. The stress tests cover higher demand and longer deliveries.
 
-## Follow the project
+## Repository layout
 
-Start with [current progress](docs/PROGRESS.md) and the [project plan](docs/PROJECT_PLAN.md). Review the [architecture](docs/ARCHITECTURE.md), follow concepts and examples in the [learning journal](docs/LEARNING_JOURNAL.md), and trace design choices in the [technical decision log](docs/PROJECT_DECISIONS.md). The [experiment log](docs/EXPERIMENT_LOG.md) will track runs, and the [interview notes](docs/INTERVIEW_NOTES.md) will track revision questions.
+| Path | Purpose |
+| --- | --- |
+| [Simulator](src/optistock/environments/) | Warehouse inventory, demand, costs, and delivery schedules |
+| [Ordering rules](src/optistock/baselines/) | Fixed-quantity and order-up-to policies |
+| [Learning agents](src/optistock/agents/) | DQN and PPO connections to the simulator |
+| [Evaluation](src/optistock/evaluation/) | Replaying matched scenarios and reporting results |
+| [Experiment scripts](scripts/) | Training models and generating evaluation reports |
+| [Dashboard](dashboard/) | Exploring saved costs and missed sales |
+| [Tests](tests/) | Checking simulator behavior, policies, and the dashboard |
