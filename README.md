@@ -11,6 +11,17 @@ OptiStock explores how a warehouse can decide how much to reorder under uncertai
 The simulator uses Python, NumPy, and Gymnasium. DQN and PPO use Stable-Baselines3 and PyTorch. The dashboard uses Streamlit.
 
 
+
+## Results
+
+The **order-up-to rule** had the lowest average cost and missed the fewest units in both delivery settings. Each policy faced the same 20 demand scenarios per setting. DQN and PPO results average three training runs per method.
+
+![Average warehouse cost for four policies under fixed two-day and variable one- to three-day delivery. Order up to has the lowest cost in both settings.](assets/readme/average-warehouse-cost.png)
+
+![Average missed units for the same four policies and delivery settings. Order up to has the fewest missed units in both settings.](assets/readme/average-missed-demand.png)
+
+These results describe a simulated warehouse with one product and supplier dates confirmed after ordering. Each learned model trained for 4,000 simulated days. The evaluation script reproduces the comparisons and reports results by model and demand seed. [Evaluation script](scripts/evaluate_delayed_agents.py)
+
 ## Try the agent replay
 
 From the repository root, install the dashboard dependencies and open Streamlit:
@@ -65,12 +76,6 @@ $projectPython = '.\.venv\Scripts\python.exe'
 ```
 
 The training commands save the models locally. The evaluation commands create `results/robustness.json` and `results/delayed_robustness.json`, the two files the dashboard reads. The reports contain the settings, seeds, episode results, and model checksums. Generated files under `results/` are ignored by Git.
-
-### Main result
-
-Across the longer-delivery comparison, the hand-written order-up-to policy had the lowest average cost and fewest average missed units. For fixed two-day deliveries, it averaged **254.45 cost** and **56.90 missed units** per 30-day run. The averages for DQN were **292.85** and **83.00**, and for PPO they were **278.78** and **61.33**. The agent figures average three training runs per method. Under variable deliveries, order up to also led on average with a cost of 266.15 and 58.30 missed units. The [evaluation script](scripts/evaluate_delayed_agents.py) reproduces both comparisons and reports results for each model and test seed.
-
-The warehouse simulation covers one product. The supplier confirms an arrival date after each order. These experiments show how the specific trained models handled the tested warehouse conditions. The agents were trained for 4,000 simulated days per run in the longer-delivery experiment. The results apply to the tested models and warehouse settings.
 
 ## Run the simulator
 
