@@ -1,4 +1,4 @@
-# Planned Architecture
+# OptiStock Architecture
 
 **Inventory Simulator → Traditional Baselines / RL Agents → Evaluation System → Visualization Dashboard**
 

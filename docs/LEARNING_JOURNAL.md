@@ -262,3 +262,9 @@ The seven lessons cover the planned fundamentals and a candidate inventory MDP. 
 - **How it reads the data** — The dashboard groups the training runs by method and averages their saved episode results. Both reports use matched scenarios, so each model in a group contributes the same number of episodes.
 - **Checks and debugging** — All 66 tests passed. Automated Streamlit checks covered missing and empty reports and verified both charts and the numerical summaries for all six real views. The first real-data check used an outdated widget identifier. Inspecting the app's test output identified the current identifier, and the corrected check passed.
 - **Next milestone** — Finish the reproducible project walkthrough, review the results and limits, and prepare the final handoff.
+
+## Phase 7 — Project handoff
+
+- **What we finished** — Added a README sequence for rebuilding the results and launching the dashboard, plus an interview walkthrough of the warehouse, the two ordering rules, DQN, PPO, and the comparison findings.
+- **Reproduction check** — Used an isolated source copy with the existing project dependencies and no results folder. Rebuilt both reports, matched all 560 episode records to the original runs, passed all 66 tests, and checked both charts in all six dashboard views.
+- **Result and scope** — Order up to had the lowest average cost and missed demand in both longer-delivery settings. A follow-on agent improvement study would tune on validation scenarios and measure the final result on fresh test scenarios. The original project roadmap is complete.

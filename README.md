@@ -8,11 +8,11 @@ OptiStock explores how a warehouse can decide how much to reorder under uncertai
 - Fixed-quantity and order-up-to baselines, plus training and reload checks for DQN and PPO.
 - Separate training and evaluation scripts, robustness experiments, and a Streamlit dashboard for comparing saved results.
 
-The planned stack is Python, NumPy, Gymnasium, PyTorch, Stable-Baselines3, Pandas, Matplotlib, and Streamlit. Dependencies will be introduced as the approved milestones need them.
+The simulator uses Python, NumPy, and Gymnasium. DQN and PPO use Stable-Baselines3 and PyTorch. The dashboard uses Streamlit.
 
 ## Roadmap and status
 
-**Phase 7 — Dashboard and Final Documentation.** The dashboard is implemented and has been checked against the saved evaluation results. The final project handoff is the next milestone.
+**Phase 7 — Dashboard and Final Documentation.** The original roadmap is complete. The dashboard and reproduction steps were verified against rebuilt evaluation results.
 
 | Phase | Focus |
 | --- | --- |
@@ -25,6 +25,35 @@ The planned stack is Python, NumPy, Gymnasium, PyTorch, Stable-Baselines3, Panda
 | 6 | Evaluation and robustness testing |
 | 7 | Dashboard and final documentation |
 
+
+
+## Reproduce the dashboard from a fresh checkout
+
+Run these commands in PowerShell from the repository root. The project uses a local virtual environment. The published run used Python 3.13.12, Gymnasium 1.4.0, NumPy 2.5.5, Stable-Baselines3 2.9.2, PyTorch 2.15.0 on CPU, and Streamlit 1.68.0.
+
+```powershell
+python -m venv .venv
+$projectPython = '.\.venv\Scripts\python.exe'
+& $projectPython -m pip install -e ".[dqn,dashboard,test]"
+& $projectPython -m pytest -q
+
+& $projectPython scripts/train_dqn.py
+& $projectPython scripts/train_ppo.py
+& $projectPython scripts/evaluate_robustness.py
+
+& $projectPython scripts/train_delayed_agents.py
+& $projectPython scripts/evaluate_delayed_agents.py
+
+& $projectPython -m streamlit run dashboard/app.py
+```
+
+The training commands save the models locally. The evaluation commands create `results/robustness.json` and `results/delayed_robustness.json`, the two files the dashboard reads. The reports contain the settings, seeds, episode results, and model checksums. Generated files under `results/` are ignored by Git.
+
+### Main result
+
+Across the longer-delivery comparison, the hand-written order-up-to policy had the lowest average cost and fewest average missed units. For fixed two-day deliveries, it averaged **254.45 cost** and **56.90 missed units** per 30-day run. The averages for DQN were **292.85** and **83.00**, and for PPO they were **278.78** and **61.33**. The agent figures average three training runs per method. See the [experiment log](docs/EXPERIMENT_LOG.md) for model settings, variability, and the variable-delivery comparison.
+
+The warehouse simulation covers one product. The supplier confirms an arrival date after each order. These experiments show how the specific trained models handled the tested warehouse conditions. The [project walkthrough](docs/INTERVIEW_NOTES.md#project-walkthrough) explains the design choices, results, and limitations.
 
 ## Run the simulator
 
@@ -240,10 +269,10 @@ python -m streamlit run dashboard/app.py
 
 Choose an experiment and warehouse condition to compare average cost and missed units. For the longer-delivery experiment, expand **See individual training runs** to see how results varied across the three training seeds. If the evaluation files are missing, generate them with the evaluation commands above after training the needed models.
 
-## Planned evaluation
+## Evaluation protocol
 
-Use separate training, validation, and test scenarios. Tune on training and validation only, then compare frozen policies against traditional baselines on matched held-out demand and supply scenarios across multiple seeds. Report mean and variability for total cost and service measures such as fill rate. Stress tests will vary demand and supplier reliability to show where policies degrade.
+Training, reload checks, and final comparisons use separate seeds. The evaluator compares saved models against traditional baselines on matched demand and supplier scenarios. The reports measure cost and missed units, with averages and variability across runs. The stress tests cover higher demand and longer deliveries.
 
 ## Follow the project
 
-Start with [current progress](docs/PROGRESS.md) and the [project plan](docs/PROJECT_PLAN.md). Review the [planned architecture](docs/ARCHITECTURE.md), follow concepts and examples in the [learning journal](docs/LEARNING_JOURNAL.md), and trace design choices in the [technical decision log](docs/PROJECT_DECISIONS.md). The [experiment log](docs/EXPERIMENT_LOG.md) will track runs, and the [interview notes](docs/INTERVIEW_NOTES.md) will track revision questions.
+Start with [current progress](docs/PROGRESS.md) and the [project plan](docs/PROJECT_PLAN.md). Review the [architecture](docs/ARCHITECTURE.md), follow concepts and examples in the [learning journal](docs/LEARNING_JOURNAL.md), and trace design choices in the [technical decision log](docs/PROJECT_DECISIONS.md). The [experiment log](docs/EXPERIMENT_LOG.md) will track runs, and the [interview notes](docs/INTERVIEW_NOTES.md) will track revision questions.

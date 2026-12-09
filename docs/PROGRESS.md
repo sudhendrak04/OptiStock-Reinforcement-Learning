@@ -3,13 +3,13 @@
 | Field | Current value |
 | --- | --- |
 | Current Phase | Phase 7 — Dashboard and Final Documentation |
-| Status | In Progress |
-| Implementation | Streamlit dashboard for saved evaluation results |
-| Current Sub-step | Dashboard implemented and verified against saved results |
-| Phase Approval Status | Dashboard milestone complete. Final documentation and handoff await approval. |
-| Approval Required | Yes, before the next sub-step |
-| Next Action | Await approval to finish the final project walkthrough and handoff. |
-| Last Completed Milestone | Streamlit dashboard |
+| Status | Complete |
+| Implementation | Dashboard, reproduction instructions, and interview walkthrough complete |
+| Current Sub-step | Final project handoff complete |
+| Phase Approval Status | Original roadmap complete. A follow-on milestone requires separate approval. |
+| Approval Required | Yes, for a new milestone |
+| Next Action | Await learner direction for any follow-on work. |
+| Last Completed Milestone | Phase 7 final handoff |
 
 ## Completed tasks
 
@@ -67,12 +67,16 @@
 
 - Built the dashboard and verified both charts and source numbers across all six scenario views.
 
+- Completed the final README and interview walkthrough and reproduced the project from an empty results folder.
+
 ## Pending tasks
 
 - Phase 0 teaching is complete. The independent learner check remains unverified. The learner approved starting Phase 1 design.
-- Await approval to finish the final project walkthrough and handoff.
+- No implementation milestones remain in the original roadmap.
 
 ## Tests executed and results
+
+- Reproduced both dashboard reports from an empty results folder using an isolated source copy and the existing dependencies. All 560 episode records matched, all 66 tests passed, and automated checks found both charts in all six dashboard views.
 
 - All 66 tests passed. Automated dashboard checks covered filtering, missing and empty files, and six real scenario views.
 
