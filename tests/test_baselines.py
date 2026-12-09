@@ -81,3 +81,45 @@ def test_order_up_to_on_a_seeded_warehouse_scenario():
         assert not truncated
     assert info["in_transit"] == 2
     env.close()
+
+
+@pytest.mark.parametrize(
+    "observation, expected_fixed, expected_order_up_to",
+    [
+        ([0, 30, 1, 2], 5, 4),
+        ([0, 30, 2, 2], 0, 3),
+        ([0, 30, 5], 0, 2),
+        ([1, 30, 2, 4], 0, 0),
+        ([0, 30, 4, 4], 0, 0),
+    ],
+)
+def test_policies_count_stock_due_on_each_morning(observation, expected_fixed, expected_order_up_to):
+    stock = np.array(observation, dtype=np.int64)
+    fixed = FixedQuantityReorderPolicy(reorder_point=4, order_quantity=5, max_order=8)
+    order_up_to = OrderUpToPolicy(target_stock=7, max_order=8)
+    assert fixed(stock) == expected_fixed
+    assert order_up_to(stock) == expected_order_up_to
+
+
+@pytest.mark.parametrize(
+    "policy, first_order",
+    [(FixedQuantityReorderPolicy(4, 5, 8), 5), (OrderUpToPolicy(7, 8), 7)],
+)
+def test_policies_wait_for_a_pending_delivery(policy, first_order):
+    config = InventoryConfig(initial_stock=0, lead_time_days=2, max_demand=0, episode_days=3)
+    env = InventoryEnv(config)
+    observation, _ = env.reset(seed=33)
+
+    order = policy(observation)
+    assert order == first_order
+    observation, _, _, _, info = env.step(order)
+    assert observation.tolist() == [0, 2, first_order]
+    assert info["received"] == 0
+
+    order = policy(observation)
+    assert order == 0
+    observation, _, _, _, info = env.step(order)
+    assert observation.tolist() == [first_order, 1, 0]
+    assert info["received"] == first_order
+    assert policy(observation) == 0
+    env.close()

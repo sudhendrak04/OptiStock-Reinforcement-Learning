@@ -6,9 +6,14 @@ from optistock.environments import InventoryEnv
 from optistock.environments.inventory import Observation
 
 
-def create_dqn(env: InventoryEnv, *, seed: int) -> DQN:
+def create_dqn(
+    env: InventoryEnv, *, seed: int, buffer_size: int = 1_000_000, target_update_interval: int = 10_000
+) -> DQN:
     """Initialize a CPU model for the warehouse's discrete order quantities."""
-    return DQN("MlpPolicy", env, seed=seed, device="cpu")
+    return DQN(
+        "MlpPolicy", env, seed=seed, device="cpu",
+        buffer_size=buffer_size, target_update_interval=target_update_interval,
+    )
 
 
 def greedy_order(model: DQN, observation: Observation) -> int:

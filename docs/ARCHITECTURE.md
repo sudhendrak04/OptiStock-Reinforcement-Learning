@@ -2,11 +2,11 @@
 
 **Inventory Simulator → Traditional Baselines / RL Agents → Evaluation System → Visualization Dashboard**
 
-The single-product simulator, two traditional policies, and a shared baseline evaluator are implemented. An untrained DQN now connects to the simulator. RL training, broader evaluation, and the dashboard are planned.
+The single-product simulator, two traditional policies, and a shared baseline evaluator are implemented. DQN can train on the simulator, save a model, and run the saved model through the shared evaluator alongside traditional rules. PPO uses the same simulator, reload verification, and comparison report as DQN. Robustness evaluation saves machine-readable episode results and checkpoint checksums. The Streamlit dashboard loads the saved evaluation reports for side-by-side comparison.
 
 | Component | Responsibility |
 | --- | --- |
-| Inventory simulator | Track on-hand stock, process next-day deliveries and demand, enforce capacity, and expose Gymnasium observations and rewards. See the [simulator design](PHASE_1_SIMULATOR_DESIGN.md). |
+| Inventory simulator | Track on-hand stock, process fixed or variable delivery schedules and demand, enforce capacity, and expose Gymnasium observations and rewards. See the [simulator design](PHASE_1_SIMULATOR_DESIGN.md) and [delivery lead times](PHASE_5_DELIVERY_DESIGN.md). |
 | Traditional baselines | Map current inventory and incoming orders to replenishment decisions using interpretable rules such as reorder points. |
 | RL agents | Learn replenishment policies through simulator interaction. Expose a policy interface for evaluation and save trained checkpoints with their configuration. |
 | Evaluation system | Replay matched scenarios for frozen policies, compute cost and service metrics, aggregate across seeds, and store results with their conditions. |

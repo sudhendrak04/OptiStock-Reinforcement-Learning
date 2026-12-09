@@ -2,14 +2,14 @@
 
 | Field | Current value |
 | --- | --- |
-| Current Phase | Phase 3 — DQN |
+| Current Phase | Phase 7 — Dashboard and Final Documentation |
 | Status | In Progress |
-| Implementation | DQN connected to the inventory simulator |
-| Current Sub-step | DQN observation and order interface verified |
-| Phase Approval Status | DQN connection approved and complete. Training awaits explicit approval. |
+| Implementation | Streamlit dashboard for saved evaluation results |
+| Current Sub-step | Dashboard implemented and verified against saved results |
+| Phase Approval Status | Dashboard milestone complete. Final documentation and handoff await approval. |
 | Approval Required | Yes, before the next sub-step |
-| Next Action | Await explicit approval for short seeded DQN training and a model save/load check. |
-| Last Completed Milestone | DQN simulator connection |
+| Next Action | Await approval to finish the final project walkthrough and handoff. |
+| Last Completed Milestone | Streamlit dashboard |
 
 ## Completed tasks
 
@@ -41,12 +41,64 @@
 
 - Initialized a DQN model and verified that a greedy order can step the simulator.
 
+- Trained DQN for 1,000 days, confirmed weight changes, and saved and reloaded the model.
+
+- Compared the saved DQN model with both baselines on ten fresh demand seeds and recorded the results.
+
+- Initialized PPO and verified that its most likely order can step the simulator.
+
+- Trained PPO for 1,000 simulated days and verified the order-selection weights and saved checkpoint.
+
+- Compared PPO, DQN, and both ordering rules on ten fresh demand scenarios.
+
+- Documented the proposed [longer delivery rules and worked examples](PHASE_5_DELIVERY_DESIGN.md).
+
+- Implemented fixed delivery lead times with upcoming deliveries visible in longer-delay observations.
+
+- Updated both traditional policies to include scheduled deliveries when choosing an order.
+
+- Documented the variable delivery proposal and checked the shared-arrival example.
+
+- Implemented supplier delays that vary by order and verified same-day arrivals, capacity handling, and seeded replay.
+
+- Ran four robustness scenarios and saved the per-episode results, settings, and checkpoint checksums.
+
+- Trained and reloaded three DQN and three PPO models, then compared them with both baselines under two longer-delivery settings.
+
+- Built the dashboard and verified both charts and source numbers across all six scenario views.
+
 ## Pending tasks
 
 - Phase 0 teaching is complete. The independent learner check remains unverified. The learner approved starting Phase 1 design.
-- Await explicit approval for short seeded DQN training and a model save/load check.
+- Await approval to finish the final project walkthrough and handoff.
 
 ## Tests executed and results
+
+- All 66 tests passed. Automated dashboard checks covered filtering, missing and empty files, and six real scenario views.
+
+- All 64 tests passed. All six models passed reload checks, and the 320-episode comparison replayed exactly.
+
+- All 62 tests passed. Verified all 240 episode records, matched seeds, checkpoint checksums, and exact replay.
+
+- All 62 tests passed, and the one-day evaluation matched the previously published results for all four policies.
+
+- Standalone checks passed for shared arrivals, capacity, final-day accounting, and order-independent demand and supplier draws.
+
+- All 53 tests passed, including the new checks for pending deliveries and existing one-day scenarios.
+
+- All 46 tests passed. The one-day evaluation matched the previously published results for all four policies.
+
+- Four standalone design checks passed for two-day timing, final-day orders, capacity overflow, and the original one-day example.
+
+- Matched comparison repeated exactly with unchanged checkpoints. The earlier DQN report retained its published figures. All 38 tests passed.
+
+- PPO placed identical valid orders before and after reload on all 30 days with verification seed 1001. All 38 tests passed.
+
+- Passed all 38 tests. The PPO check verified six order probabilities, a valid order, and zero training steps.
+
+- Matched evaluation repeated exactly without changing the saved model. All 37 tests passed.
+
+- The original and reloaded DQN models chose identical valid orders across 30 days with verification seed 1001. All 37 tests passed.
 
 - Passed all 37 tests with the optional DQN dependencies installed. The DQN example returned a valid order with zero training steps.
 

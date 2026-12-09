@@ -4,15 +4,15 @@ OptiStock explores how a warehouse can decide how much to reorder under uncertai
 
 ## Features
 
-- A single-product Gymnasium simulator with configurable demand, storage limits, and costs, plus a fixed one-day delivery delay.
-- Fixed-quantity and order-up-to baselines, plus a DQN connection ready for the training milestone.
-- Planned separate training and evaluation pipelines, robustness experiments, and a Streamlit dashboard for comparing policies.
+- A single-product Gymnasium simulator with configurable demand, storage limits, and costs, and fixed or variable delivery delays. Next-morning delivery is the default.
+- Fixed-quantity and order-up-to baselines, plus training and reload checks for DQN and PPO.
+- Separate training and evaluation scripts, robustness experiments, and a Streamlit dashboard for comparing saved results.
 
 The planned stack is Python, NumPy, Gymnasium, PyTorch, Stable-Baselines3, Pandas, Matplotlib, and Streamlit. Dependencies will be introduced as the approved milestones need them.
 
 ## Roadmap and status
 
-**Phase 3 — DQN.** The baseline comparison is complete and DQN can choose valid orders from simulator observations. Training is the next milestone.
+**Phase 7 — Dashboard and Final Documentation.** The dashboard is implemented and has been checked against the saved evaluation results. The final project handoff is the next milestone.
 
 | Phase | Focus |
 | --- | --- |
@@ -53,7 +53,7 @@ The observation is `[available_stock, days_remaining]`. This example gives `[4, 
 
 ## Try the fixed-quantity baseline
 
-A baseline is a simple ordering rule we can use as a benchmark. This one orders 5 units whenever opening stock is below 4 units.
+A baseline is a simple ordering rule we can use as a benchmark. This one orders 5 units whenever inventory position is below 4. Inventory position is opening stock plus stock already on the way.
 
 ```python
 from optistock.baselines import FixedQuantityReorderPolicy
@@ -81,7 +81,7 @@ env = InventoryEnv(InventoryConfig(episode_days=3, max_order=5))
 policy = OrderUpToPolicy(target_stock=7, max_order=env.config.max_order)
 ```
 
-The policy orders enough to bring opening stock plus the new order up to 7, subject to the daily limit. With seed 33, the orders are 2, 5, and 2, and the daily rewards are −8, −8, and −4.
+The policy subtracts inventory position from 7 and caps the order at the daily limit. It orders zero when the position is at or above 7. With seed 33, the orders are 2, 5, and 2, and the daily rewards are −8, −8, and −4.
 
 
 ## Compare the baselines
@@ -137,6 +137,108 @@ env.close()
 ```
 
 The order is between 0 and 5, and the training step count is zero. The initial network's scores only demonstrate that the interface works.
+
+
+## Train and reload DQN
+
+With the optional DQN dependencies installed, run:
+
+```powershell
+python scripts/train_dqn.py
+```
+
+This uses seed 33 to train for 1,000 simulated days, checks that the network weights changed, and writes `results/dqn_smoke.zip`. Run the script again to replace that local checkpoint. The script reloads the saved model and checks its orders against the original model across a 30-day episode with a different seed. See the [experiment log](docs/EXPERIMENT_LOG.md) for settings and results.
+
+
+## Evaluate the saved DQN model
+
+After creating the checkpoint with the training script, run:
+
+```powershell
+python scripts/evaluate_dqn.py
+```
+
+The script uses the saved model and both ordering rules on the same ten 30-day demand scenarios. It prints each scenario's total cost and missed demand, plus an average and sample standard deviation across scenarios. See the [experiment log](docs/EXPERIMENT_LOG.md) for the recorded comparison.
+
+
+## Check the PPO connection
+
+PPO uses the same Stable-Baselines3 dependencies as DQN, installed with `python -m pip install -e ".[dqn,test]"`.
+
+```python
+from optistock.agents.ppo import create_ppo, most_likely_order
+from optistock.environments import InventoryConfig, InventoryEnv
+
+env = InventoryEnv(InventoryConfig(initial_stock=3, episode_days=10, max_order=5))
+model = create_ppo(env, seed=33)
+observation, _ = env.reset(seed=33)
+order = most_likely_order(model, observation)
+next_observation, _, _, _, _ = env.step(order)
+print("Order:", order, "Next observation:", next_observation.tolist())
+print("Training steps:", model.num_timesteps)
+env.close()
+```
+
+The order is between 0 and 5. The training counter is zero because this checks the connection.
+
+
+## Train and reload PPO
+
+With the optional reinforcement learning dependencies installed, run:
+
+```powershell
+python scripts/train_ppo.py
+```
+
+PPO learns from four groups of 250 simulated days using training seed 33. The script checks that the part of the network that chooses orders changed, then saves or replaces the local model at `results/ppo_smoke.zip`. It reloads the model and checks that it chooses the same valid orders as the original model over a 30-day run with seed 1001. See the [experiment log](docs/EXPERIMENT_LOG.md) for the settings.
+
+
+## Compare PPO, DQN, and the ordering rules
+
+After training both agents, run:
+
+```powershell
+python scripts/evaluate_ppo.py
+```
+
+Both saved agents and the two ordering rules run through the same ten 30-day demand scenarios. The script reports the cost and missed units for each run, plus their averages and sample standard deviations. The recorded results and settings are in the [experiment log](docs/EXPERIMENT_LOG.md).
+
+
+## Test policies under harder conditions
+
+After saving both agent checkpoints, run:
+
+```powershell
+python scripts/evaluate_robustness.py
+```
+
+The script replays 20 matched seeds under standard demand, higher demand, fixed two-day deliveries, and variable one- to three-day deliveries. The saved agents run in the first two cases, which use their original observation format. The traditional rules run in all four cases.
+
+The per-episode results, settings, and checkpoint checksums are saved locally in `results/robustness.json`. The script replaces this report on each run. See the [experiment log](docs/EXPERIMENT_LOG.md) for the recorded results.
+
+
+## Train and test agents with longer deliveries
+
+With the reinforcement learning dependencies installed, run:
+
+```powershell
+python scripts/train_delayed_agents.py
+python scripts/evaluate_delayed_agents.py
+```
+
+The training script saves three DQN and three PPO models in `results/delayed_models/`. The evaluation runs each saved model and both traditional rules on twenty matched scenarios with variable deliveries and twenty with fixed two-day deliveries. It writes per-episode results and checkpoint checksums to `results/delayed_robustness.json`. Both paths are local and ignored by Git.
+
+
+## Open the dashboard
+
+Install the optional dashboard dependencies and launch the local Streamlit app:
+
+```powershell
+python -m pip install -e ".[dashboard]"
+python -m streamlit run dashboard/app.py
+```
+
+Choose an experiment and warehouse condition to compare average cost and missed units. For the longer-delivery experiment, expand **See individual training runs** to see how results varied across the three training seeds. If the evaluation files are missing, generate them with the evaluation commands above after training the needed models.
 
 ## Planned evaluation
 

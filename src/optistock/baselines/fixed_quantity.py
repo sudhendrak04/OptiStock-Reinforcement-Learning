@@ -1,15 +1,16 @@
-"""Order a fixed quantity when available stock falls below a threshold."""
+"""Order a fixed quantity when the inventory position falls below a threshold."""
 
 from dataclasses import dataclass
 from numbers import Integral
 
-import numpy as np
-from numpy.typing import NDArray
+from optistock.environments.inventory import Observation
+
+from .inventory_position import inventory_position
 
 
 @dataclass(frozen=True)
 class FixedQuantityReorderPolicy:
-    """Use the stock entry of the simulator observation to choose an order.
+    """Use on-hand and scheduled stock to decide whether to reorder.
 
     Set max_order to the simulator's configured order limit.
     """
@@ -27,7 +28,7 @@ class FixedQuantityReorderPolicy:
         if self.order_quantity > self.max_order:
             raise ValueError("order_quantity must fit within max_order.")
 
-    def __call__(self, observation: NDArray[np.int64]) -> int:
-        """Return an order for the observation [available_stock, days_remaining]."""
-        available_stock = observation[0]
-        return int(self.order_quantity) if available_stock < self.reorder_point else 0
+    def __call__(self, observation: Observation) -> int:
+        """Return an order using the warehouse observation."""
+        position = inventory_position(observation)
+        return int(self.order_quantity) if position < self.reorder_point else 0

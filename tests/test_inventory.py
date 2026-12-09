@@ -8,8 +8,10 @@ from gymnasium.utils.env_checker import check_env
 from optistock.environments import InventoryConfig, InventoryEnv
 
 
-def test_gymnasium_api():
-    check_env(InventoryEnv(), skip_render_check=True)
+@pytest.mark.parametrize("lead_time_days, max_lead_time_days", [(1, None), (3, None), (1, 3)])
+def test_gymnasium_api(lead_time_days, max_lead_time_days):
+    env = InventoryEnv(InventoryConfig(lead_time_days=lead_time_days, max_lead_time_days=max_lead_time_days))
+    check_env(env, skip_render_check=True)
 
 
 def test_lesson_trajectory():
@@ -144,3 +146,130 @@ def test_full_episode_conserves_stock_and_replays_exactly():
     assert any(info["discarded"] > 0 for _, _, _, _, info in first_run)
     assert any(info["unmet_demand"] > 0 for _, _, _, _, info in first_run)
     assert run_episode() == first_run
+
+
+def test_two_day_delivery_follows_the_worked_example():
+    env = InventoryEnv(InventoryConfig(lead_time_days=2, episode_days=4))
+    observation, _ = env.reset(seed=33)
+    assert observation.tolist() == [5, 4, 0]
+
+    steps = [
+        (4, 7, [0, 3, 4], -10, 0, 4),
+        (3, 3, [4, 2, 3], -12, 4, 3),
+        (0, 3, [4, 1, 0], -1, 3, 0),
+    ]
+    for order, demand, next_observation, expected_reward, receipt, in_transit in steps:
+        observation, reward, terminated, truncated, info = env.step(order)
+        assert observation.tolist() == next_observation
+        assert info["demand"] == demand
+        assert reward == expected_reward
+        assert (info["received"], info["discarded"], info["in_transit"]) == (receipt, 0, in_transit)
+        assert not terminated and not truncated
+
+
+def test_three_day_schedule_applies_capacity_at_delivery():
+    config = InventoryConfig(lead_time_days=3, initial_stock=9, max_demand=0, episode_days=4)
+    env = InventoryEnv(config)
+    env.reset()
+
+    observation, _, _, _, _ = env.step(4)
+    assert observation.tolist() == [9, 3, 0, 4]
+    observation, _, _, _, _ = env.step(3)
+    assert observation.tolist() == [9, 2, 4, 3]
+    observation, reward, _, _, info = env.step(0)
+    assert observation.tolist() == [10, 1, 3, 0]
+    assert reward == -9
+    assert (info["received"], info["discarded"], info["in_transit"]) == (1, 3, 3)
+    assert env.reset()[0].tolist() == [9, 4, 0, 0]
+
+
+def test_two_day_final_order_accounts_for_all_pending_deliveries():
+    env = InventoryEnv(InventoryConfig(lead_time_days=2, episode_days=2))
+    env.reset(seed=33)
+    env.step(4)
+
+    observation, reward, terminated, truncated, info = env.step(3)
+    assert observation.tolist() == [0, 0, 0]
+    assert reward == -12
+    assert terminated and not truncated
+    assert (info["received"], info["discarded"], info["in_transit"]) == (0, 0, 7)
+
+
+@pytest.mark.parametrize("lead_time_days", [0, -1, 1.5, True])
+def test_invalid_delivery_lead_time(lead_time_days):
+    with pytest.raises(ValueError, match="lead_time_days"):
+        InventoryConfig(lead_time_days=lead_time_days)
+
+
+@pytest.mark.parametrize("episode_days, expected_receipt, expected_discarded, expected_in_transit", [
+    (4, 6, 3, 0),
+    (3, 0, 0, 9),
+])
+def test_variable_delays_combine_orders_due_on_the_same_morning(
+    episode_days, expected_receipt, expected_discarded, expected_in_transit
+):
+    config = InventoryConfig(
+        lead_time_days=1, max_lead_time_days=3, initial_stock=4,
+        max_order=4, max_demand=0, episode_days=episode_days,
+    )
+    env = InventoryEnv(config)
+    observation, _ = env.reset(seed=49)
+    assert observation.tolist() == [4, episode_days, 0, 0]
+
+    observation, _, _, _, info = env.step(4)
+    assert info["supplier_delay"] == 3
+    assert observation.tolist() == [4, episode_days - 1, 0, 4]
+
+    observation, _, _, _, info = env.step(3)
+    assert info["supplier_delay"] == 2
+    assert observation.tolist() == [4, episode_days - 2, 7, 0]
+    assert env.observation_space.contains(observation)
+
+    observation, reward, terminated, truncated, info = env.step(2)
+    assert info["supplier_delay"] == 1
+    assert info["received"] == expected_receipt
+    assert info["discarded"] == expected_discarded
+    assert info["in_transit"] == expected_in_transit
+    assert observation.tolist() == [4 + expected_receipt, episode_days - 3, 0, 0]
+    assert reward == -6
+    assert terminated == (episode_days == 3)
+    assert not truncated
+
+
+def test_supplier_delays_and_demand_are_matched_across_order_choices():
+    variable = InventoryEnv(InventoryConfig(episode_days=4, max_lead_time_days=3))
+    fixed = InventoryEnv(InventoryConfig(episode_days=4))
+
+    def replay(env, orders):
+        env.reset(seed=33)
+        return [env.step(order)[4] for order in orders]
+
+    no_orders = replay(variable, (0, 0, 0, 0))
+    mixed_orders = replay(variable, (4, 0, 2, 8))
+    fixed_orders = replay(fixed, (4, 0, 2, 8))
+    assert [day["demand"] for day in no_orders] == [day["demand"] for day in fixed_orders]
+    assert [day["demand"] for day in mixed_orders] == [day["demand"] for day in fixed_orders]
+    assert [day["supplier_delay"] for day in no_orders] == [day["supplier_delay"] for day in mixed_orders]
+
+
+def test_equal_delay_bounds_replay_the_fixed_delay():
+    fixed = InventoryEnv(InventoryConfig(lead_time_days=2))
+    equal_bounds = InventoryEnv(InventoryConfig(lead_time_days=2, max_lead_time_days=2))
+    for env in (fixed, equal_bounds):
+        env.reset(seed=33)
+    for order in (4, 3, 0):
+        fixed_observation, *fixed_result = fixed.step(order)
+        equal_observation, *equal_result = equal_bounds.step(order)
+        np.testing.assert_array_equal(equal_observation, fixed_observation)
+        assert equal_result == fixed_result
+
+
+@pytest.mark.parametrize("max_delay", [1, 2.5, True])
+def test_invalid_maximum_lead_time(max_delay):
+    with pytest.raises(ValueError, match="max_lead_time_days"):
+        InventoryConfig(lead_time_days=2, max_lead_time_days=max_delay)
+
+
+def test_rejects_observation_bound_overflow_for_combined_arrivals():
+    with pytest.raises(ValueError, match="combined delivery"):
+        InventoryConfig(max_order=int(np.iinfo(np.int64).max) // 2, max_lead_time_days=3)
